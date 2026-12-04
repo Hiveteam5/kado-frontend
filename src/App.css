@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kado-blush: #F6BEC7;
+  --color-kado-maroon: #5F0B0B;
+  --color-kado-cocoa: #4A1A1A;
+  --color-kado-white: #FFFFFF;
+  --color-kado-soft-pink: #FDEEF0;
+  --color-kado-muted-maroon: #7A2E2E;
+}
+
+:root {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  color: #4A1A1A;
+  background: #FFFFFF;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  direction: rtl;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
