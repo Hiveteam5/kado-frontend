@@ -3,6 +3,16 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
+@theme {
+    --color-blush: #f6bec7;
+    --color-mist: #fdeef0;
+    --color-ribbon: #5f0b0b;
+    --color-cocoa: #4a1a1a;
+    --color-soft: #7a2e2e;
+    --font-display: "Lalezar", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -49,6 +59,9 @@
 }
 
 :root {
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    color: #4a1a1a;
+    direction: rtl;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -128,3 +141,26 @@
     @apply font-sans;
     }
 }
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-blush);
+    color: var(--color-ribbon);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+@media (min-width: 1024px) and (max-height: 880px) { .login-fit { zoom: 0.92; } }
+@media (min-width: 1024px) and (max-height: 800px) { .login-fit { zoom: 0.82; } }
+@media (min-width: 1024px) and (max-height: 720px) { .login-fit { zoom: 0.72; } }
+@media (min-width: 1024px) and (max-height: 640px) { .login-fit { zoom: 0.62; } }
+@media (min-width: 1024px) and (max-height: 560px) { .login-fit { zoom: 0.54; } }
+@media (min-width: 1600px) and (min-height: 1000px) { .login-fit { zoom: 1.1; } }
+@media (min-width: 1920px) and (min-height: 1200px) { .login-fit { zoom: 1.25; } }
+@media (min-width: 2560px) and (min-height: 1400px) { .login-fit { zoom: 1.5; } }
