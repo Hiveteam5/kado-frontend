@@ -21,7 +21,7 @@ export function ProductCard({
   onToggleFavorite,
   onAdd,
 }: ProductCardProps) {
-  const { id, name, shop_name, price_ils, image_url, is_favorite } = product;
+    const { id, name, shop, price_ils, image_url, is_favorite } = product;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
@@ -67,7 +67,7 @@ export function ProductCard({
         <h3 className="text-[17px] font-bold leading-7 text-cocoa">{name}</h3>
 
         <p className="text-sm text-soft">
-          {shop_name} · {SHOP_PLACE}
+                    {shop.name} · {SHOP_PLACE}
         </p>
 
         {SHOW_RATING && (

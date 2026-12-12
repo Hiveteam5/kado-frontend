@@ -1,8 +1,8 @@
-import type { Category } from "@/config/categories";
+import type { CategoryOption } from "@/config/categories";
 import { cn } from "@/lib/utils";
 
 interface CategoryChipsProps {
-  categories: Category[];
+    categories: CategoryOption[];
   value: string;
   onChange: (id: string) => void;
 }
