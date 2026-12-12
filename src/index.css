@@ -11,6 +11,7 @@
     --color-soft: #7a2e2e;
     --font-display: "Lalezar", "IBM Plex Sans Arabic", system-ui, sans-serif;
     --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --color-line: #e39aa8;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -164,3 +165,51 @@ select {
 @media (min-width: 1600px) and (min-height: 1000px) { .login-fit { zoom: 1.1; } }
 @media (min-width: 1920px) and (min-height: 1200px) { .login-fit { zoom: 1.25; } }
 @media (min-width: 2560px) and (min-height: 1400px) { .login-fit { zoom: 1.5; } }
+
+/* حركة الهيرو */
+@keyframes kado-stitch {
+  to { stroke-dashoffset: -11; }
+}
+@keyframes kado-float {
+  50% { transform: translateY(-8px); }
+}
+.motion-stitch { animation: kado-stitch 1.6s linear infinite; }
+.motion-float { animation: kado-float 6s ease-in-out infinite; }
+.motion-float-slow { animation: kado-float 7s ease-in-out -2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-stitch,
+  .motion-float,
+  .motion-float-slow {
+    animation: none;
+  }
+}
+
+@keyframes kado-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.18);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+.motion-heartbeat {
+  animation: kado-heartbeat 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-heartbeat {
+    animation: none;
+  }
+}

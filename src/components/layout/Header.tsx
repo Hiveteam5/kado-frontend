@@ -1,8 +1,12 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ShoppingBag, User } from "lucide-react";
+import { Search, ShoppingBag, User, X } from "lucide-react";
 
 import logo from "@/assets/kado-logo.png";
+import { NAV_ITEMS } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 
+import { HeaderButton } from "./HeaderButton";
 import { NavLink } from "./NavLink";
 import { SearchField } from "./SearchField";
 
@@ -19,64 +23,88 @@ export function Header({
   onCartClick,
   onLoginClick,
 }: HeaderProps) {
+  // البحث المفتوح موجود فقط على الموبايل (تحت 768px)
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.querySelector("input")?.focus();
+  }, [searchOpen]);
+
   return (
     <header className="bg-blush">
-      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center gap-3 px-4 lg:h-[88px] lg:gap-7 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-3 px-4 md:h-[88px] md:gap-5 md:px-6 lg:gap-7 lg:px-10">
         <Link
           to="/"
           aria-label="كادو - الصفحة الرئيسية"
-          className="shrink-0 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ribbon"
+          className={cn(
+            "shrink-0 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ribbon",
+            searchOpen && "max-md:hidden",
+          )}
         >
-          <img src={logo} alt="كادو" className="h-9 w-auto lg:h-11" />
+          <img src={logo} alt="كادو" className="h-11 w-auto" />
         </Link>
 
-        <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
-          <NavLink to="/" end>
-            الرئيسية
-          </NavLink>
-          <NavLink to="/favorites">المفضلة</NavLink>
-          <NavLink to="/orders">طلباتي</NavLink>
+        <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map(({ to, label, end }) => (
+            <NavLink key={to} to={to} end={end}>
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
-        <SearchField
-          onChange={(e) => onSearch?.(e.target.value)}
-          className="mx-auto hidden max-w-[520px] min-w-[220px] flex-1 lg:flex"
-        />
-        <div className="flex-1 lg:hidden" />
+        {!searchOpen && <div className="flex-1 md:hidden" />}
 
-        <div className="flex shrink-0 items-center gap-2 lg:gap-3">
-          <button
-            type="button"
-            onClick={onCartClick}
-            aria-label={`السلة، ${cartCount} عنصر`}
-            className="relative flex size-11 items-center justify-center rounded-full bg-white text-ribbon outline-none focus-visible:ring-[3px] focus-visible:ring-ribbon sm:h-12 sm:w-auto sm:gap-2.5 sm:px-5 sm:text-base sm:font-semibold"
-          >
-            {cartCount > 0 && (
-              <span className="absolute -start-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ribbon px-1 text-[11px] font-bold text-white sm:static sm:h-6 sm:min-w-6 sm:text-[13px]">
-                {cartCount}
-              </span>
-            )}
-            <span className="hidden sm:inline">السلة</span>
-            <ShoppingBag className="size-5" aria-hidden />
-          </button>
-
-          <button
-            type="button"
-            onClick={onLoginClick}
-            aria-label="تسجيل الدخول"
-            className="flex size-11 items-center justify-center rounded-full bg-ribbon text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ribbon focus-visible:ring-offset-2 focus-visible:ring-offset-blush sm:h-12 sm:w-auto sm:gap-2 sm:px-6 sm:text-base sm:font-bold"
-          >
-            <User className="size-5" aria-hidden />
-            <span className="hidden sm:inline">تسجيل الدخول</span>
-          </button>
+        <div
+          ref={searchRef}
+          onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
+          className={cn(
+            "min-w-0 flex-1 md:mx-auto md:block md:max-w-[520px]",
+            searchOpen ? "block" : "hidden",
+          )}
+        >
+          <SearchField
+            onChange={(e) => onSearch?.(e.target.value)}
+            className="w-full"
+          />
         </div>
-      </div>
 
-      <div className="px-4 pb-4 lg:hidden">
-        <SearchField
-          onChange={(e) => onSearch?.(e.target.value)}
-          className="w-full"
-        />
+        {searchOpen && (
+          <HeaderButton
+            icon={X}
+            label="إغلاق البحث"
+            onClick={() => setSearchOpen(false)}
+            className="md:hidden"
+          />
+        )}
+
+        <div
+          className={cn(
+            "flex shrink-0 items-center gap-2 lg:gap-3",
+            searchOpen && "max-md:hidden",
+          )}
+        >
+          <HeaderButton
+            icon={Search}
+            label="بحث"
+            onClick={() => setSearchOpen(true)}
+            className="md:hidden"
+          />
+          <HeaderButton
+            icon={ShoppingBag}
+            label={`السلة، ${cartCount} عنصر`}
+            text="السلة"
+            badge={cartCount}
+            onClick={onCartClick}
+          />
+          <HeaderButton
+            icon={User}
+            variant="dark"
+            label="تسجيل الدخول"
+            text="تسجيل الدخول"
+            onClick={onLoginClick}
+          />
+        </div>
       </div>
     </header>
   );
