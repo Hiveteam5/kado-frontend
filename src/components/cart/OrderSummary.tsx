@@ -45,7 +45,7 @@ export function OrderSummary({
               ? "—"
               : feeIsSet
                 ? formatPrice(quote.service_fee_ils!)
-                : "لسا ما انحددت"
+                : "لسا ما تحدّدت"
           }
         />
         {quote && quote.discount_ils > 0 && (
