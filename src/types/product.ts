@@ -27,3 +27,16 @@ export interface Paginated<T> {
   limit: number;
   total: number;
 }
+export interface ProductDetailDto {
+  id: number;
+  name: string;
+  description: string | null;
+  price_ils: string;
+  images: string[];
+  shop: { id: number; name: string };
+  category_id: number;
+}
+
+export interface ProductDetail extends Omit<ProductDetailDto, "price_ils"> {
+  price_ils: number;
+}

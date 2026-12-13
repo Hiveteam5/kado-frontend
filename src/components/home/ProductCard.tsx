@@ -1,4 +1,5 @@
 import { Heart, ShoppingBag, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/product";
 
@@ -22,6 +23,7 @@ export function ProductCard({
   onAdd,
 }: ProductCardProps) {
   const { id, name, shop, price_ils, image_url, is_favorite } = product;
+  const href = `/products/${id}`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
@@ -41,6 +43,13 @@ export function ProductCard({
             style={{ backgroundImage: "url(/pattern-tile.png)" }}
           />
         )}
+
+        <Link
+          to={href}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0"
+        />
 
         {topSeller && (
           <span className="absolute start-3 top-3 rounded-full bg-blush px-3 py-1 text-sm font-bold text-ribbon">
@@ -64,7 +73,11 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="text-[17px] font-bold leading-7 text-cocoa">{name}</h3>
+        <h3 className="text-[17px] font-bold leading-7 text-cocoa">
+          <Link to={href} className="hover:underline">
+            {name}
+          </Link>
+        </h3>
 
         <p className="text-sm text-soft">
           {shop.name} · {SHOP_PLACE}
@@ -80,20 +93,20 @@ export function ProductCard({
           </p>
         )}
 
-       <div className="mt-auto flex flex-col gap-3 pt-3 md:flex-row md:items-center md:justify-between">
-  <span className="font-sans text-2xl font-bold leading-none text-ribbon">
-    {price_ils} ₪
-  </span>
+        <div className="mt-auto flex flex-col gap-3 pt-3 md:flex-row md:items-center md:justify-between">
+          <span className="font-sans text-2xl font-bold leading-none text-ribbon">
+            {price_ils} ₪
+          </span>
 
-  <button
-    type="button"
-    onClick={() => onAdd?.(id)}
-    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-4 font-bold text-white md:w-auto"
-  >
-    <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
-    أضف
-  </button>
-</div>
+          <button
+            type="button"
+            onClick={() => onAdd?.(id)}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-4 font-bold text-white md:w-auto"
+          >
+            <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
+            أضف
+          </button>
+        </div>
       </div>
     </article>
   );

@@ -4,6 +4,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HomePage } from "@/pages/HomePage";
+import { ProductPage } from "@/pages/ProductPage";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -31,6 +32,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
         <Route path="/orders" element={<Placeholder title="طلباتي" />} />
       </Routes>

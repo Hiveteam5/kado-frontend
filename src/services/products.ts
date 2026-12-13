@@ -1,6 +1,12 @@
 import type { SortKey } from "@/config/sort";
 import { apiGet } from "@/lib/http";
-import type { Paginated, Product, ProductDto } from "@/types/product";
+import type {
+  Paginated,
+  Product,
+  ProductDetail,
+  ProductDetailDto,
+  ProductDto,
+} from "@/types/product";
 
 export interface ProductsQuery {
   category?: number;
@@ -40,4 +46,12 @@ export async function fetchProducts(
   );
 
   return { ...res, items: res.items.map(toProduct) };
+}
+
+export async function fetchProduct(
+  id: number,
+  signal?: AbortSignal,
+): Promise<ProductDetail> {
+  const dto = await apiGet<ProductDetailDto>(`/products/${id}`, {}, signal);
+  return { ...dto, price_ils: Number(dto.price_ils) };
 }
