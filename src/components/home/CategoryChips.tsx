@@ -2,7 +2,7 @@ import type { CategoryOption } from "@/config/categories";
 import { cn } from "@/lib/utils";
 
 interface CategoryChipsProps {
-    categories: CategoryOption[];
+  categories: CategoryOption[];
   value: string;
   onChange: (id: string) => void;
 }
@@ -31,13 +31,13 @@ export function CategoryChips({
               "flex h-14 shrink-0 items-center gap-3 rounded-full border-2 ps-2 pe-5 text-[17px] font-bold transition-colors md:h-[68px] md:pe-6 md:text-lg",
               active
                 ? "border-ribbon bg-ribbon text-white"
-                : "border-blush bg-white text-ribbon",
+                : "border-blush bg-blush text-ribbon hover:border-ribbon",
             )}
           >
             <span
               className={cn(
                 "flex size-10 items-center justify-center rounded-full md:size-[52px]",
-                active ? "bg-soft text-blush" : "bg-blush/50 text-ribbon",
+                active ? "bg-soft text-blush" : "bg-white text-ribbon",
               )}
             >
               <Icon

@@ -77,8 +77,8 @@ export function HomePage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col gap-8 px-4 pb-16 pt-6 lg:gap-10 lg:px-10 lg:pt-7">
-      <MobileHeroCard className="md:hidden" onSendClick={handleSendClick} />
-      <div className="max-md:hidden">
+      <MobileHeroCard className="lg:hidden" onSendClick={handleSendClick} />
+      <div className="max-lg:hidden">
         <HeroBanner onSendClick={handleSendClick} />
       </div>
 

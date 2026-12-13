@@ -1,4 +1,4 @@
-import { Gift, Heart, ShoppingBag, Star } from "lucide-react";
+import { Heart, ShoppingBag, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/product";
 
@@ -21,7 +21,7 @@ export function ProductCard({
   onToggleFavorite,
   onAdd,
 }: ProductCardProps) {
-    const { id, name, shop, price_ils, image_url, is_favorite } = product;
+  const { id, name, shop, price_ils, image_url, is_favorite } = product;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
@@ -31,15 +31,15 @@ export function ProductCard({
             src={image_url}
             alt={name}
             loading="lazy"
-                        className="flex size-full items-center justify-center bg-blush/30 text-ribbon/40"
+            className="size-full object-cover"
           />
         ) : (
           <div
-            aria-hidden="true"
-            className="flex size-full items-center justify-center text-blush"
-          >
-            <Gift className="size-14" strokeWidth={2} />
-          </div>
+            role="img"
+            aria-label={name}
+            className="size-full bg-blush bg-[length:64px] bg-center"
+            style={{ backgroundImage: "url(/pattern-tile.png)" }}
+          />
         )}
 
         {topSeller && (
@@ -67,7 +67,7 @@ export function ProductCard({
         <h3 className="text-[17px] font-bold leading-7 text-cocoa">{name}</h3>
 
         <p className="text-sm text-soft">
-                    {shop.name} · {SHOP_PLACE}
+          {shop.name} · {SHOP_PLACE}
         </p>
 
         {SHOW_RATING && (
@@ -80,20 +80,20 @@ export function ProductCard({
           </p>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <span className="font-display text-2xl leading-none text-ribbon">
-            {price_ils} ₪
-          </span>
+       <div className="mt-auto flex flex-col gap-3 pt-3 md:flex-row md:items-center md:justify-between">
+  <span className="font-sans text-2xl font-bold leading-none text-ribbon">
+    {price_ils} ₪
+  </span>
 
-          <button
-            type="button"
-            onClick={() => onAdd?.(id)}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ribbon px-4 font-bold text-white"
-          >
-            <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
-            أضف
-          </button>
-        </div>
+  <button
+    type="button"
+    onClick={() => onAdd?.(id)}
+    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-4 font-bold text-white md:w-auto"
+  >
+    <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
+    أضف
+  </button>
+</div>
       </div>
     </article>
   );
