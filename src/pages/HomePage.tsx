@@ -9,6 +9,7 @@ import { PriceFilter, type PriceRange } from "@/components/home/PriceFilter";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { ResultsBar } from "@/components/home/ResultsBar";
 import { TrustStrip } from "@/components/home/TrustStrip";
+import { Container } from "@/components/layout/Container";
 import {
   ALL_CATEGORY_ID,
   ALL_OPTION,
@@ -76,80 +77,82 @@ export function HomePage() {
       : "تعذّر الاتصال بالسيرفر";
 
   return (
-    <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col gap-8 px-4 pb-16 pt-6 lg:gap-10 lg:px-10 lg:pt-7">
-      <MobileHeroCard className="lg:hidden" onSendClick={handleSendClick} />
-      <div className="max-lg:hidden">
-        <HeroBanner onSendClick={handleSendClick} />
-      </div>
+    <main className="flex flex-1 flex-col">
+      <Container className="flex flex-1 flex-col gap-8 pb-16 pt-6 lg:gap-10 lg:pt-7">
+        <MobileHeroCard className="lg:hidden" onSendClick={handleSendClick} />
+        <div className="max-lg:hidden">
+          <HeroBanner onSendClick={handleSendClick} />
+        </div>
 
-      <TrustStrip />
+        <TrustStrip />
 
-      <section
-        aria-labelledby="browse-title"
-        className="mt-6 flex flex-col gap-6 lg:mt-12"
-      >
-        <h2
-          id="browse-title"
-          className="font-display text-3xl leading-tight text-ribbon md:text-[38px]"
+        <section
+          aria-labelledby="browse-title"
+          className="mt-6 flex flex-col gap-6 lg:mt-12"
         >
-          أهلاً، شو بدك تبعت اليوم؟
-        </h2>
-
-        <CategoryChips
-          categories={categoryOptions}
-          value={category}
-          onChange={setCategory}
-        />
-
-        <PriceFilter value={price} onChange={setPrice} />
-
-        <ResultsBar
-          total={total}
-          sort={sort}
-          onSortChange={setSort}
-          hasFilters={hasFilters}
-          onClearFilters={handleClearFilters}
-        />
-
-        {productsQuery.isPending ? (
-          <p className="rounded-3xl bg-white p-8 text-center text-soft">
-            جاري تحميل الهدايا... أول مرة ممكن ياخد لحظات.
-          </p>
-        ) : productsQuery.isError ? (
-          <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-8 text-center">
-            <p className="text-cocoa">{errorMessage}</p>
-            <button
-              type="button"
-              onClick={() => productsQuery.refetch()}
-              className="h-12 rounded-full border-2 border-ribbon px-8 font-bold text-ribbon"
-            >
-              جرّب مرة ثانية
-            </button>
-          </div>
-        ) : (
-          <div
-            className={cn(
-              "flex flex-col gap-6 transition-opacity",
-              productsQuery.isPlaceholderData && "opacity-60",
-            )}
+          <h2
+            id="browse-title"
+            className="font-display text-3xl leading-tight text-ribbon md:text-[38px]"
           >
-            <ProductGrid
-              products={products}
-              topSellerIds={[1, 6]}
-              onToggleFavorite={handleToggleFavorite}
-              onAdd={(id) => console.log("add", id)}
-            />
+            أهلاً، شو بدك تبعت اليوم؟
+          </h2>
 
-            <LoadMore
-              shown={products.length}
-              total={total}
-              onLoadMore={() => productsQuery.fetchNextPage()}
-            />
-          </div>
-        )}
-      </section>
+          <CategoryChips
+            categories={categoryOptions}
+            value={category}
+            onChange={setCategory}
+          />
 
-      <DeliveredMessages messages={MOCK_MESSAGES} />
+          <PriceFilter value={price} onChange={setPrice} />
+
+          <ResultsBar
+            total={total}
+            sort={sort}
+            onSortChange={setSort}
+            hasFilters={hasFilters}
+            onClearFilters={handleClearFilters}
+          />
+
+          {productsQuery.isPending ? (
+            <p className="rounded-3xl bg-white p-8 text-center text-soft">
+              جاري تحميل الهدايا... أول مرة ممكن ياخد لحظات.
+            </p>
+          ) : productsQuery.isError ? (
+            <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-8 text-center">
+              <p className="text-cocoa">{errorMessage}</p>
+              <button
+                type="button"
+                onClick={() => productsQuery.refetch()}
+                className="h-12 rounded-full border-2 border-ribbon px-8 font-bold text-ribbon"
+              >
+                جرّب مرة ثانية
+              </button>
+            </div>
+          ) : (
+            <div
+              className={cn(
+                "flex flex-col gap-6 transition-opacity",
+                productsQuery.isPlaceholderData && "opacity-60",
+              )}
+            >
+              <ProductGrid
+                products={products}
+                topSellerIds={[1, 6]}
+                onToggleFavorite={handleToggleFavorite}
+                onAdd={(id) => console.log("add", id)}
+              />
+
+              <LoadMore
+                shown={products.length}
+                total={total}
+                onLoadMore={() => productsQuery.fetchNextPage()}
+              />
+            </div>
+          )}
+        </section>
+
+        <DeliveredMessages messages={MOCK_MESSAGES} />
+      </Container>
     </main>
   );
 }

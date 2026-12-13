@@ -28,7 +28,7 @@ export function CategoryChips({
             aria-pressed={active}
             onClick={() => onChange(id)}
             className={cn(
-              "flex h-14 shrink-0 items-center gap-3 rounded-full border-2 ps-2 pe-5 text-[17px] font-bold transition-colors md:h-[68px] md:pe-6 md:text-lg",
+              "flex h-12 shrink-0 items-center gap-2.5 rounded-full border-2 ps-1.5 pe-4 text-base font-bold transition-colors md:h-14 md:gap-3 md:pe-5 md:text-[17px]",
               active
                 ? "border-ribbon bg-ribbon text-white"
                 : "border-blush bg-blush text-ribbon hover:border-ribbon",
@@ -36,12 +36,12 @@ export function CategoryChips({
           >
             <span
               className={cn(
-                "flex size-10 items-center justify-center rounded-full md:size-[52px]",
+                "flex size-9 items-center justify-center rounded-full md:size-11",
                 active ? "bg-soft text-blush" : "bg-white text-ribbon",
               )}
             >
               <Icon
-                className="size-6 md:size-7"
+                className="size-5 md:size-6"
                 strokeWidth={2}
                 aria-hidden="true"
               />

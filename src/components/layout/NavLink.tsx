@@ -15,8 +15,11 @@ export function NavLink({ className, ...props }: NavLinkProps) {
     <RouterNavLink
       className={({ isActive }) =>
         cn(
-          "flex h-11 items-center rounded-full px-4 text-base text-ribbon outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ribbon",
-          isActive ? "bg-white px-5 font-bold" : "font-medium hover:bg-white/50",
+          // ← h-10 و15px على lg، وبترجع h-11 و16px على xl (كان h-11 و16px دايماً)
+          "flex h-10 items-center rounded-full px-3.5 text-[15px] text-ribbon outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ribbon xl:h-11 xl:px-4 xl:text-base",
+          isActive
+            ? "bg-white px-4 font-bold xl:px-5"
+            : "font-medium hover:bg-white/50",
           className,
         )
       }

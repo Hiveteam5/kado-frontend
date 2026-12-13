@@ -1,6 +1,7 @@
 import { Camera, Heart, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import { Container } from "@/components/layout/Container";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductNotFound } from "@/components/product/ProductNotFound";
 import { QuantityStepper } from "@/components/product/QuantityStepper";
@@ -33,66 +34,74 @@ function ProductView({ product, categoryName }: ProductViewProps) {
     console.log("favorite requires login", product.id);
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 md:items-start md:gap-8 lg:gap-12">
+    <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-start md:gap-8 lg:gap-12">
       <div className="md:col-start-2 md:row-start-1">
         <ProductGallery images={product.images} name={product.name} />
       </div>
 
-      <div className="flex flex-col gap-6 md:col-start-1 md:row-span-2 md:row-start-1">
-        {categoryName && (
-          <span className="self-start rounded-full bg-blush px-3 py-1 text-sm font-bold text-ribbon">
-            {categoryName}
-          </span>
-        )}
+      <div className="flex flex-col gap-5 md:col-start-1 md:row-span-2 md:row-start-1">
+        <div className="flex flex-col items-start gap-2">
+          {categoryName && (
+            <span className="rounded-full bg-blush px-3 py-1 text-sm font-bold text-ribbon">
+              {categoryName}
+            </span>
+          )}
 
-        <h1 className="font-display text-4xl leading-tight text-ribbon md:text-5xl">
-          {product.name}
-        </h1>
+          <h1 className="font-display text-3xl leading-tight text-ribbon md:text-4xl">
+            {product.name}
+          </h1>
 
-        <p className="flex items-center gap-2 text-soft">
-          من
-          <span
-            aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-full bg-blush text-sm font-bold text-ribbon"
-          >
-            {product.shop.name.charAt(0)}
-          </span>
-          <span className="font-bold text-cocoa">{product.shop.name}</span>
-        </p>
+          <p className="flex items-center gap-2 text-soft">
+            من
+            <span
+              aria-hidden="true"
+              className="flex size-8 items-center justify-center rounded-full bg-blush text-sm font-bold text-ribbon"
+            >
+              {product.shop.name.charAt(0)}
+            </span>
+            <span className="font-bold text-cocoa">{product.shop.name}</span>
+          </p>
 
-        <p className="font-sans text-4xl font-bold text-ribbon">
-          {product.price_ils} ₪
-        </p>
+          <p className="font-sans text-3xl font-bold text-ribbon">
+            {product.price_ils} ₪
+          </p>
+        </div>
 
         {product.description && (
-          <p className="leading-8 text-cocoa">{product.description}</p>
+          <p className="leading-7 text-cocoa">{product.description}</p>
         )}
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor="gift-note" className="font-bold text-cocoa">
             كلمة مع الهدية{" "}
             <span className="font-normal text-soft">(اختياري)</span>
           </label>
           <textarea
             id="gift-note"
-            rows={3}
+            rows={2}
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="اكتب كلمتين من قلبك..."
-            className="w-full resize-none rounded-2xl border border-line bg-white p-4 text-cocoa placeholder:text-soft/60 focus-visible:outline-2 focus-visible:outline-ribbon"
+            className="w-full resize-none rounded-2xl border border-line bg-white p-3 text-cocoa placeholder:text-soft/60 focus-visible:outline-2 focus-visible:outline-ribbon"
           />
           <p className="text-sm text-soft">
             الكلمة والكمية بتنحفظ بالسلة لحد ما تكمل الطلب.
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
+        {/* ← جوال فقط: صف الكمية بالصفحة. على التابليت والديسكتوب الكمية صارت جوّا الشريط تحت */}
+        <div className="flex items-center justify-between gap-4 md:hidden">
           <span className="font-bold text-cocoa">الكمية</span>
           <QuantityStepper value={quantity} onChange={setQuantity} />
         </div>
 
-        {/* موبايل: الشريط بيلزق فوق شريط التنقل السفلي */}
-        <div className="flex items-center gap-3 rounded-3xl border border-line bg-white p-3 max-md:sticky max-md:bottom-20 max-md:z-20 max-md:shadow-lg">
+        {/* ← الشريط ملزّق بكل الأحجام: جوال فوق شريط التنقل، وتابليت وديسكتوب بأسفل النافذة */}
+        <div className="sticky bottom-20 z-20 flex items-center gap-3 rounded-3xl border border-line bg-white p-3 shadow-lg md:bottom-4">
+          {/* ← تابليت وديسكتوب: الكمية جوّا الشريط */}
+          <div className="max-md:hidden">
+            <QuantityStepper value={quantity} onChange={setQuantity} />
+          </div>
+
           <div className="flex flex-col">
             <span className="text-xs text-soft">المجموع</span>
             <span className="font-sans text-xl font-bold text-ribbon">
@@ -192,8 +201,10 @@ export function ProductPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col gap-8 px-4 pb-16 pt-6 lg:px-10 lg:pt-7">
-      {renderContent()}
+    <main className="flex flex-1 flex-col">
+      <Container className="flex flex-1 flex-col gap-8 pb-16 pt-6 lg:pt-7">
+        {renderContent()}
+      </Container>
     </main>
   );
 }

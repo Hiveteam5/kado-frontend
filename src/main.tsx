@@ -25,3 +25,4 @@ createRoot(document.getElementById("root")!).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+<main className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-8 px-4 pb-16 pt-6 lg:px-10 lg:pt-7"></main>

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { NAV_ITEMS } from "@/config/navigation";
 
 import logo from "@/assets/kado-logo-light.png";
+import { NAV_ITEMS } from "@/config/navigation";
+
+import { Container } from "./Container";
 
 const columns = [
-      {
+  {
     title: "الصفحات",
     links: [
       ...NAV_ITEMS.map(({ to, label }) => ({ to, label })),
@@ -31,9 +33,9 @@ const columns = [
 export function Footer() {
   return (
     <footer className="bg-ribbon text-white">
-                 <div className="mx-auto max-w-[1360px] px-4 pb-24 pt-10 md:pb-7 lg:px-10 lg:pt-14">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
-                    <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+      <Container className="pb-24 pt-10 md:pb-7 lg:pt-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <img src={logo} alt="كادو" className="h-12 w-auto" />
             <p className="mt-4 max-w-[300px] text-base leading-[1.8] text-mist">
               هدايا بتوصل أهلك بغزة، وإنت من برّا.
@@ -61,7 +63,7 @@ export function Footer() {
 
         <div className="mb-5 mt-9 h-px bg-blush/30" />
         <p className="text-sm text-blush">© 2026 كادو. جميع الحقوق محفوظة.</p>
-      </div>
+      </Container>
     </footer>
   );
 }

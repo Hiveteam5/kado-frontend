@@ -6,6 +6,7 @@ import logo from "@/assets/kado-logo.png";
 import { NAV_ITEMS } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
+import { Container } from "./Container";
 import { HeaderButton } from "./HeaderButton";
 import { NavLink } from "./NavLink";
 import { SearchField } from "./SearchField";
@@ -33,7 +34,8 @@ export function Header({
 
   return (
     <header className="bg-blush">
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-3 px-4 md:h-[88px] md:gap-5 md:px-6 lg:gap-7 lg:px-10">
+      {/* ← ارتفاع: 64px موبايل وتابلت ولابتوب، و72px على xl بس (كان 88px) */}
+      <Container className="flex h-16 items-center gap-3 md:gap-4 lg:gap-5 xl:h-[72px] xl:gap-7">
         <Link
           to="/"
           aria-label="كادو - الصفحة الرئيسية"
@@ -42,10 +44,14 @@ export function Header({
             searchOpen && "max-md:hidden",
           )}
         >
-          <img src={logo} alt="كادو" className="h-11 w-auto" />
+          {/* ← لوجو أصغر: 32px موبايل، 36px تابلت ولابتوب، 40px xl (كان 44px) */}
+          <img src={logo} alt="كادو" className="h-8 w-auto md:h-9 xl:h-10" />
         </Link>
 
-        <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="القائمة الرئيسية"
+          className="hidden items-center gap-1 md:flex"
+        >
           {NAV_ITEMS.map(({ to, label, end }) => (
             <NavLink key={to} to={to} end={end}>
               {label}
@@ -59,7 +65,8 @@ export function Header({
           ref={searchRef}
           onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
           className={cn(
-            "min-w-0 flex-1 md:mx-auto md:block md:max-w-[520px]",
+            /* ← بحث أضيق: 360 لابتوب، 440 xl (كان 520) */
+            "min-w-0 flex-1 md:mx-auto md:block md:max-w-[360px] xl:max-w-[440px]",
             searchOpen ? "block" : "hidden",
           )}
         >
@@ -80,7 +87,8 @@ export function Header({
 
         <div
           className={cn(
-            "flex shrink-0 items-center gap-2 lg:gap-3",
+            /* ← مسافة أصغر بين الأزرار على الشاشات الأصغر */
+            "flex shrink-0 items-center gap-2 xl:gap-3",
             searchOpen && "max-md:hidden",
           )}
         >
@@ -105,7 +113,7 @@ export function Header({
             onClick={onLoginClick}
           />
         </div>
-      </div>
+      </Container>
     </header>
   );
 }
