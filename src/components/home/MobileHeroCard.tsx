@@ -14,7 +14,7 @@ export function MobileHeroCard({ onSendClick, className }: MobileHeroCardProps) 
     >
       <div className="flex flex-1 flex-col items-start gap-3 p-5">
         <span className="rounded-full bg-blush px-3 py-1 text-sm font-bold text-ribbon">
-          من العالم لغزة
+          كادو بتقرب المسافات 
         </span>
 
         <h1
