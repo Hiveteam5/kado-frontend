@@ -16,6 +16,7 @@ import {
   toCategoryOption,
 } from "@/config/categories";
 import { DEFAULT_SORT, type SortKey } from "@/config/sort";
+import { useCart } from "@/hooks/useCart";
 import { useCategories } from "@/hooks/useCategories";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useProducts, type ProductsFilters } from "@/hooks/useProducts";
@@ -57,6 +58,8 @@ export function HomePage() {
   const products = productsQuery.data?.products ?? [];
   const total = productsQuery.data?.total ?? 0;
 
+  const { addItem } = useCart();
+
   const hasFilters =
     category !== ALL_CATEGORY_ID || price.min !== "" || price.max !== "";
 
@@ -65,6 +68,14 @@ export function HomePage() {
   const handleClearFilters = () => {
     setCategory(ALL_CATEGORY_ID);
     setPrice(EMPTY_PRICE);
+  };
+
+  /* من الكرت: كمية 1 وبدون كلمة، والتعديل بيصير من السلة */
+  const handleAdd = (id: number) => {
+    const product = products.find((p) => p.id === id);
+    if (product) {
+      addItem({ productId: id, name: product.name, quantity: 1, note: "" });
+    }
   };
 
   /* مؤقت: المفضلة بدها تسجيل دخول */
@@ -139,7 +150,7 @@ export function HomePage() {
                 products={products}
                 topSellerIds={[1, 6]}
                 onToggleFavorite={handleToggleFavorite}
-                onAdd={(id) => console.log("add", id)}
+                onAdd={handleAdd}
               />
 
               <LoadMore

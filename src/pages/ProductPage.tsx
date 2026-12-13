@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductNotFound } from "@/components/product/ProductNotFound";
 import { QuantityStepper } from "@/components/product/QuantityStepper";
+import { useCart } from "@/hooks/useCart";
 import { useCategories } from "@/hooks/useCategories";
 import { useProduct } from "@/hooks/useProduct";
 import { ApiError } from "@/lib/http";
@@ -22,14 +23,24 @@ interface ProductViewProps {
 }
 
 function ProductView({ product, categoryName }: ProductViewProps) {
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
+  const [cartFull, setCartFull] = useState(false);
 
   const total = Number((product.price_ils * quantity).toFixed(2));
 
-  /* مؤقت: السلة والمفضلة لسا ما انبنوا */
-  const handleAddToCart = () =>
-    console.log("add to cart", { id: product.id, quantity, note });
+  const handleAddToCart = () => {
+    const added = addItem({
+      productId: product.id,
+      name: product.name,
+      quantity,
+      note,
+    });
+    setCartFull(!added);
+  };
+
+  /* مؤقت: المفضلة بدها تسجيل دخول */
   const handleFavorite = () =>
     console.log("favorite requires login", product.id);
 
@@ -96,37 +107,48 @@ function ProductView({ product, categoryName }: ProductViewProps) {
         </div>
 
         {/* ← الشريط ملزّق بكل الأحجام: جوال فوق شريط التنقل، وتابليت وديسكتوب بأسفل النافذة */}
-        <div className="sticky bottom-20 z-20 flex items-center gap-3 rounded-3xl border border-line bg-white p-3 shadow-lg md:bottom-4">
-          {/* ← تابليت وديسكتوب: الكمية جوّا الشريط */}
-          <div className="max-md:hidden">
-            <QuantityStepper value={quantity} onChange={setQuantity} />
+        <div className="sticky bottom-20 z-20 flex flex-col gap-2 md:bottom-4">
+          {cartFull && (
+            <p
+              role="alert"
+              className="rounded-2xl border border-line bg-mist px-4 py-2 text-sm font-medium text-ribbon"
+            >
+              السلة وصلت للحد الأقصى (50 هدية). كمّل طلبك أول وبعدين ضيف.
+            </p>
+          )}
+
+          <div className="flex items-center gap-3 rounded-3xl border border-line bg-white p-3 shadow-lg">
+            {/* ← تابليت وديسكتوب: الكمية جوّا الشريط */}
+            <div className="max-md:hidden">
+              <QuantityStepper value={quantity} onChange={setQuantity} />
+            </div>
+
+            <div className="flex flex-col">
+              <span className="text-xs text-soft">المجموع</span>
+              <span className="font-sans text-xl font-bold text-ribbon">
+                {total} ₪
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ribbon font-bold text-white transition-colors hover:bg-cocoa"
+            >
+              <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
+              أضف للسلة
+            </button>
+
+            <button
+              type="button"
+              aria-label="أضف للمفضلة"
+              onClick={handleFavorite}
+              className="flex size-12 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-ribbon font-bold text-ribbon transition-colors hover:bg-blush md:w-auto md:px-5"
+            >
+              <Heart className="size-5" strokeWidth={2} aria-hidden="true" />
+              <span className="max-md:hidden">أضف للمفضلة</span>
+            </button>
           </div>
-
-          <div className="flex flex-col">
-            <span className="text-xs text-soft">المجموع</span>
-            <span className="font-sans text-xl font-bold text-ribbon">
-              {total} ₪
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ribbon font-bold text-white transition-colors hover:bg-cocoa"
-          >
-            <ShoppingBag className="size-5" strokeWidth={2} aria-hidden="true" />
-            أضف للسلة
-          </button>
-
-          <button
-            type="button"
-            aria-label="أضف للمفضلة"
-            onClick={handleFavorite}
-            className="flex size-12 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-ribbon font-bold text-ribbon transition-colors hover:bg-blush md:w-auto md:px-5"
-          >
-            <Heart className="size-5" strokeWidth={2} aria-hidden="true" />
-            <span className="max-md:hidden">أضف للمفضلة</span>
-          </button>
         </div>
       </div>
 
