@@ -1,5 +1,3 @@
-
-
 const BASE_URL: string = import.meta.env.VITE_API_URL ?? "";
 
 /** خطأ من السيرفر بشكل { error, code } */
@@ -33,13 +31,21 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     );
   }
 
+  // 204 = تمّ والبودي فاضي (مثلاً حذف من المفضلة)
+  if (res.status === 204) return undefined as T;
+
   return (await res.json()) as T;
 }
+
+/** الهيدر بنضيفه بس للطلبات اللي بتحتاج دخول (مش لكل الطلبات) */
+const authHeader = (token?: string): HeadersInit =>
+  token ? { Authorization: `Bearer ${token}` } : {};
 
 export function apiGet<T>(
   path: string,
   query: Query = {},
   signal?: AbortSignal,
+  token?: string,
 ): Promise<T> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
@@ -49,18 +55,34 @@ export function apiGet<T>(
   }
   const qs = params.toString();
 
-  return request<T>(`${path}${qs ? `?${qs}` : ""}`, { signal });
+  return request<T>(`${path}${qs ? `?${qs}` : ""}`, {
+    signal,
+    headers: authHeader(token),
+  });
 }
 
 export function apiPost<T>(
   path: string,
   body: unknown,
   signal?: AbortSignal,
+  token?: string,
 ): Promise<T> {
   return request<T>(path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeader(token) },
     body: JSON.stringify(body),
+    signal,
+  });
+}
+
+export function apiDelete<T = void>(
+  path: string,
+  signal?: AbortSignal,
+  token?: string,
+): Promise<T> {
+  return request<T>(path, {
+    method: "DELETE",
+    headers: authHeader(token),
     signal,
   });
 }

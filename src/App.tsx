@@ -1,4 +1,4 @@
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Container } from "@/components/layout/Container";
@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
 import { HomePage } from "@/pages/HomePage";
+import { LoginPage } from "@/pages/LoginPage";
 import { ProductPage } from "@/pages/ProductPage";
 
 function Placeholder({ title }: { title: string }) {
@@ -19,13 +20,21 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-export default function App() {
+/* الهيدر والفوتر وشريط التنقل: لكل الصفحات إلا الدخول */
+function SiteLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { itemCount } = useCart();
 
   /* البحث بيروح للرئيسية مع الكلمة بالرابط: /?q=كيكة */
   const handleSearch = (q: string) =>
     navigate(q ? `/?q=${encodeURIComponent(q)}` : "/", { replace: true });
+
+  /* بعد الدخول بنرجّع الزبون للصفحة اللي كان فيها */
+  const handleLogin = () => {
+    const here = `${location.pathname}${location.search}`;
+    navigate(`/login?next=${encodeURIComponent(here)}`);
+  };
 
   return (
     <div dir="rtl" className="flex min-h-screen flex-col bg-mist font-sans">
@@ -33,19 +42,36 @@ export default function App() {
         cartCount={itemCount}
         onSearch={handleSearch}
         onCartClick={() => navigate("/cart")}
-        onLoginClick={() => console.log("login")}
+        onLoginClick={handleLogin}
       />
 
-      <Routes>
+      <Outlet />
+
+      <Footer />
+      <BottomNav />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          <div dir="rtl" className="font-sans">
+            <LoginPage />
+          </div>
+        }
+      />
+
+      <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
         <Route path="/orders" element={<Placeholder title="طلباتي" />} />
-      </Routes>
-
-      <Footer />
-      <BottomNav />
-    </div>
+      </Route>
+    </Routes>
   );
 }
