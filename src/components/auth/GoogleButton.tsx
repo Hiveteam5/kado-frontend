@@ -9,9 +9,9 @@ export function GoogleButton({ onClick, loading = false }: GoogleButtonProps) {
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="mx-auto flex h-[42px] w-64 cursor-pointer items-center justify-center gap-2 rounded-full border border-soft/60 bg-white font-sans text-sm font-medium text-cocoa transition-colors hover:bg-mist focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ribbon disabled:cursor-wait disabled:opacity-70"
+      className="flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-soft/60 bg-white font-sans text-base font-bold text-ribbon shadow-lg shadow-ribbon/10 transition-colors hover:bg-mist focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-ribbon disabled:cursor-wait disabled:opacity-70 md:mx-auto md:h-[42px] md:w-64 md:text-sm md:font-medium md:text-cocoa md:shadow-none"
     >
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48">
         <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.5v5.4h7.1c4.2-3.8 6.6-9.5 6.6-15.9z" />
         <path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.4c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.6C8.1 41.1 15.5 46 24 46z" />
         <path fill="#FBBC05" d="M11.8 28.4c-.4-1.3-.7-2.7-.7-4.4s.3-3 .7-4.4v-5.6H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.6z" />

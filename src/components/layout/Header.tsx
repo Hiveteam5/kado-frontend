@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ShoppingBag, User, X } from "lucide-react";
+import { LogOut, Search, ShoppingBag, User, X } from "lucide-react";
 
 import logo from "@/assets/kado-logo.png";
 import { NAV_ITEMS } from "@/config/navigation";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
 import { Container } from "./Container";
@@ -27,6 +28,11 @@ export function Header({
   // البحث المفتوح موجود فقط على الموبايل (تحت 768px)
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+
+  const { session, me, isBlocked, signOut } = useAuth();
+  const isLoggedIn = Boolean(session) && !isBlocked;
+  // أول كلمة من الاسم (الاسم الكامل بياخد مكان كتير بالهيدر)
+  const firstName = me?.name?.trim().split(/\s+/)[0];
 
   useEffect(() => {
     if (searchOpen) searchRef.current?.querySelector("input")?.focus();
@@ -105,13 +111,37 @@ export function Header({
             badge={cartCount}
             onClick={onCartClick}
           />
-          <HeaderButton
-            icon={User}
-            variant="dark"
-            label="تسجيل الدخول"
-            text="تسجيل الدخول"
-            onClick={onLoginClick}
-          />
+
+          {isLoggedIn ? (
+            <>
+              {firstName && (
+                <span className="hidden h-10 max-w-[160px] items-center gap-2 rounded-full bg-white/60 pe-4 ps-1 text-sm font-medium text-cocoa lg:inline-flex">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-ribbon"
+                  >
+                    <User className="size-4" />
+                  </span>
+                  <span className="truncate">{firstName}</span>
+                </span>
+              )}
+              <HeaderButton
+                icon={LogOut}
+                variant="dark"
+                label={firstName ? `تسجيل الخروج، ${firstName}` : "تسجيل الخروج"}
+                text="خروج"
+                onClick={signOut}
+              />
+            </>
+          ) : (
+            <HeaderButton
+              icon={User}
+              variant="dark"
+              label="تسجيل الدخول"
+              text="تسجيل الدخول"
+              onClick={onLoginClick}
+            />
+          )}
         </div>
       </Container>
     </header>
