@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import logo from "@/assets/kado-logo-light.png";
+import ribbonImage from "@/assets/hero-ribbon.webp";
 import { NAV_ITEMS } from "@/config/navigation";
 
 import { Container } from "./Container";
@@ -32,7 +33,22 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="bg-ribbon text-white">
+    <footer className="relative isolate overflow-hidden bg-ribbon text-white">
+      {/* الشريط يمين */}
+      <img
+        src={ribbonImage}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -start-28 -z-10 w-[420px] max-w-none -rotate-[32deg] opacity-40 mix-blend-screen md:w-[620px]"
+      />
+      {/* الشريط يسار (معكوس) */}
+      <img
+        src={ribbonImage}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -end-28 -z-10 w-[420px] max-w-none -scale-x-100 rotate-[32deg] opacity-40 mix-blend-screen md:w-[620px]"
+      />
+
       <Container className="pb-24 pt-10 md:pb-7 lg:pt-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">

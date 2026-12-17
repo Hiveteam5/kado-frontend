@@ -16,17 +16,19 @@ export function ProductGrid({
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <p className="rounded-3xl bg-white p-8 text-center text-soft">
-        ما في هدايا بهاد القسم حالياً.
-      </p>
+      <div className="kado-card-glow rounded-3xl border border-blush/80 bg-white p-8 text-center">
+        <p className="text-base font-medium text-soft">
+          ما في هدايا بهاد القسم حالياً.
+        </p>
+      </div>
     );
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-6">
       {products.map((product) => (
-        <li key={product.id} className="flex">
-          <div className="flex w-full flex-col">
+        <li key={product.id} className="h-full">
+          <div className="h-full">
             <ProductCard
               product={product}
               topSeller={topSellerIds.includes(product.id)}

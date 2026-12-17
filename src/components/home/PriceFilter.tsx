@@ -9,15 +9,16 @@ interface PriceFilterProps {
 }
 
 const inputClass =
-  "h-11 w-24 rounded-full border border-line bg-white px-4 text-center text-[15px] font-bold text-cocoa placeholder:font-normal placeholder:text-soft";
+  "h-10 w-24 rounded-xl border border-line/70 bg-mist/40 px-3 text-center text-[15px] font-bold text-cocoa transition placeholder:font-normal placeholder:text-soft/80 focus:border-ribbon focus:bg-white focus-visible:outline-2 focus-visible:outline-ribbon/40";
+
 export function PriceFilter({ value, onChange }: PriceFilterProps) {
   return (
-    <fieldset className="flex flex-wrap items-center gap-3">
+    <fieldset className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-blush/80 bg-white px-3.5 py-2 shadow-2xs">
       <legend className="sr-only">السعر</legend>
-      <span className="text-[15px] font-bold text-cocoa">السعر (₪)</span>
+      <span className="text-sm font-bold text-ribbon">السعر (₪)</span>
 
-      <label className="flex items-center gap-2 text-sm text-soft">
-        من
+      <label className="flex items-center gap-1.5 text-sm font-medium text-soft">
+        <span>من</span>
         <input
           type="number"
           inputMode="numeric"
@@ -29,8 +30,8 @@ export function PriceFilter({ value, onChange }: PriceFilterProps) {
         />
       </label>
 
-      <label className="flex items-center gap-2 text-sm text-soft">
-        إلى
+      <label className="flex items-center gap-1.5 text-sm font-medium text-soft">
+        <span>إلى</span>
         <input
           type="number"
           inputMode="numeric"
@@ -41,8 +42,6 @@ export function PriceFilter({ value, onChange }: PriceFilterProps) {
           className={inputClass}
         />
       </label>
-
-      
     </fieldset>
   );
 }

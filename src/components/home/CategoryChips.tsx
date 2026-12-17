@@ -16,7 +16,7 @@ export function CategoryChips({
     <div
       role="group"
       aria-label="الأقسام"
-      className="scrollbar-none -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+      className="scrollbar-none -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(120px,1fr))] md:gap-4 md:overflow-visible md:px-0"
     >
       {categories.map(({ id, label, icon: Icon }) => {
         const active = id === value;
@@ -28,25 +28,28 @@ export function CategoryChips({
             aria-pressed={active}
             onClick={() => onChange(id)}
             className={cn(
-              "flex h-12 shrink-0 items-center gap-2.5 rounded-full border-2 ps-1.5 pe-4 text-base font-bold transition-colors md:h-14 md:gap-3 md:pe-5 md:text-[17px]",
+              "flex shrink-0 items-center gap-2 rounded-full border-2 py-1.5 ps-1.5 pe-4 text-sm font-bold transition-colors",
+              "md:flex-col md:justify-start md:gap-3 md:rounded-2xl md:px-2 md:py-4 md:text-base",
               active
-                ? "border-ribbon bg-ribbon text-white"
-                : "border-blush bg-blush text-ribbon hover:border-ribbon",
+                ? "border-ribbon bg-ribbon text-white md:bg-linear-to-b md:from-soft md:to-ribbon md:shadow-md"
+                : "border-blush/70 bg-white text-ribbon hover:border-ribbon",
             )}
           >
             <span
               className={cn(
-                "flex size-9 items-center justify-center rounded-full md:size-11",
-                active ? "bg-soft text-blush" : "bg-white text-ribbon",
+                "flex size-8 shrink-0 items-center justify-center rounded-full md:size-12",
+                active ? "bg-white/15 text-blush" : "bg-mist text-ribbon",
               )}
             >
               <Icon
-                className="size-5 md:size-6"
+                className="size-4 md:size-6"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             </span>
-            {label}
+            <span className="whitespace-nowrap md:line-clamp-2 md:min-h-10 md:whitespace-normal md:text-center md:leading-5">
+              {label}
+            </span>
           </button>
         );
       })}

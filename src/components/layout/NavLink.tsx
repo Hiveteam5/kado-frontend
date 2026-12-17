@@ -9,17 +9,19 @@ type NavLinkProps = Omit<RouterNavLinkProps, "className"> & {
   className?: string;
 };
 
-/** Header link. The page you are on gets a white pill (aria-current is set by the router). */
+/** Header link. The page you are on gets a blush pill (aria-current is set by the router). */
 export function NavLink({ className, ...props }: NavLinkProps) {
   return (
     <RouterNavLink
       className={({ isActive }) =>
         cn(
-          // ← h-10 و15px على lg، وبترجع h-11 و16px على xl (كان h-11 و16px دايماً)
-          "flex h-10 items-center rounded-full px-3.5 text-[15px] text-ribbon outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ribbon xl:h-11 xl:px-4 xl:text-base",
+          // للخلفية الغامقة: حلقة تركيز وردي مع offset عنابي
+          "flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-[15px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-ribbon xl:h-11 xl:px-4 xl:text-base",
           isActive
-            ? "bg-white px-4 font-bold xl:px-5"
-            : "font-medium hover:bg-white/50",
+            ? // الصفحة الحالية: حبة وردي بنص عنابي
+              "bg-blush px-4 font-bold text-ribbon xl:px-5"
+            : // الباقي: نص وردي فاتح، وهوفر أبيض شفاف
+              "font-medium text-blush hover:bg-white/10 hover:text-white",
           className,
         )
       }

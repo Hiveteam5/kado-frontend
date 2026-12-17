@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { LogOut, Search, ShoppingBag, User, X } from "lucide-react";
+import { Gift, Heart, LogOut, Search, User, X } from "lucide-react";
 
-import logo from "@/assets/kado-logo.png";
+import logo from "@/assets/kado-logo-light.png";
 import { NAV_ITEMS } from "@/config/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -14,24 +14,26 @@ import { SearchField } from "./SearchField";
 
 interface HeaderProps {
   cartCount?: number;
+  favoritesCount?: number;
   onSearch?: (query: string) => void;
   onCartClick?: () => void;
   onLoginClick?: () => void;
+  onFavoritesClick?: () => void;
 }
 
 export function Header({
   cartCount = 0,
+  favoritesCount = 0,
   onSearch,
   onCartClick,
   onLoginClick,
+  onFavoritesClick,
 }: HeaderProps) {
-  // البحث المفتوح موجود فقط على الموبايل (تحت 768px)
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
 
   const { session, me, isBlocked, signOut } = useAuth();
   const isLoggedIn = Boolean(session) && !isBlocked;
-  // أول كلمة من الاسم (الاسم الكامل بياخد مكان كتير بالهيدر)
   const firstName = me?.name?.trim().split(/\s+/)[0];
 
   useEffect(() => {
@@ -39,18 +41,16 @@ export function Header({
   }, [searchOpen]);
 
   return (
-    <header className="bg-blush">
-      {/* ← ارتفاع: 64px موبايل وتابلت ولابتوب، و72px على xl بس (كان 88px) */}
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-ribbon/95 backdrop-blur-md">
       <Container className="flex h-16 items-center gap-3 md:gap-4 lg:gap-5 xl:h-[72px] xl:gap-7">
         <Link
           to="/"
           aria-label="كادو - الصفحة الرئيسية"
           className={cn(
-            "shrink-0 rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ribbon",
+            "shrink-0 rounded-lg outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-blush",
             searchOpen && "max-md:hidden",
           )}
         >
-          {/* ← لوجو أصغر: 32px موبايل، 36px تابلت ولابتوب، 40px xl (كان 44px) */}
           <img src={logo} alt="كادو" className="h-8 w-auto md:h-9 xl:h-10" />
         </Link>
 
@@ -58,11 +58,13 @@ export function Header({
           aria-label="القائمة الرئيسية"
           className="hidden items-center gap-1 md:flex"
         >
-          {NAV_ITEMS.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end}>
-              {label}
-            </NavLink>
-          ))}
+          {NAV_ITEMS.filter((item) => !item.bottomOnly).map(
+            ({ to, label, end }) => (
+              <NavLink key={to} to={to} end={end}>
+                {label}
+              </NavLink>
+            ),
+          )}
         </nav>
 
         {!searchOpen && <div className="flex-1 md:hidden" />}
@@ -71,12 +73,12 @@ export function Header({
           ref={searchRef}
           onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
           className={cn(
-            /* ← بحث أضيق: 360 لابتوب، 440 xl (كان 520) */
-            "min-w-0 flex-1 md:mx-auto md:block md:max-w-[360px] xl:max-w-[440px]",
+            "min-w-0 flex-1 md:mx-auto md:block md:max-w-[380px] xl:max-w-[460px]",
             searchOpen ? "block" : "hidden",
           )}
         >
           <SearchField
+            variant="dark"
             onChange={(e) => onSearch?.(e.target.value)}
             className="w-full"
           />
@@ -85,6 +87,7 @@ export function Header({
         {searchOpen && (
           <HeaderButton
             icon={X}
+            variant="outline"
             label="إغلاق البحث"
             onClick={() => setSearchOpen(false)}
             className="md:hidden"
@@ -93,42 +96,61 @@ export function Header({
 
         <div
           className={cn(
-            /* ← مسافة أصغر بين الأزرار على الشاشات الأصغر */
             "flex shrink-0 items-center gap-2 xl:gap-3",
             searchOpen && "max-md:hidden",
           )}
         >
           <HeaderButton
             icon={Search}
+            variant="outline"
             label="بحث"
             onClick={() => setSearchOpen(true)}
             className="md:hidden"
           />
+
           <HeaderButton
-            icon={ShoppingBag}
-            label={`السلة، ${cartCount} عنصر`}
-            text="السلة"
-            badge={cartCount}
+            icon={Heart}
+            variant="outline"
+            label={
+              favoritesCount > 0
+                ? `المفضلة، ${favoritesCount} عنصر`
+                : "المفضلة"
+            }
+            badge={favoritesCount > 0 ? favoritesCount : undefined}
+            onClick={onFavoritesClick}
+            className="max-md:hidden"
+          />
+
+          <HeaderButton
+            icon={Gift}
+            variant="outline"
+            label={cartCount > 0 ? `السلة، ${cartCount} عنصر` : "السلة"}
+            badge={cartCount > 0 ? cartCount : undefined}
             onClick={onCartClick}
           />
 
           {isLoggedIn ? (
             <>
               {firstName && (
-                <span className="hidden h-10 max-w-[160px] items-center gap-2 rounded-full bg-white/60 pe-4 ps-1 text-sm font-medium text-cocoa lg:inline-flex">
+                <Link
+                  to="/profile"
+                  className="hidden h-10 max-w-[160px] items-center gap-2 rounded-full border border-white/25 bg-white/10 pe-4 ps-1.5 text-sm font-medium text-white transition hover:bg-white/15 lg:inline-flex xl:h-11"
+                >
                   <span
                     aria-hidden="true"
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-ribbon"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blush text-sm font-bold text-ribbon"
                   >
-                    <User className="size-4" />
+                    {firstName.charAt(0)}
                   </span>
                   <span className="truncate">{firstName}</span>
-                </span>
+                </Link>
               )}
               <HeaderButton
                 icon={LogOut}
-                variant="dark"
-                label={firstName ? `تسجيل الخروج، ${firstName}` : "تسجيل الخروج"}
+                variant="ghost"
+                label={
+                  firstName ? `تسجيل الخروج، ${firstName}` : "تسجيل الخروج"
+                }
                 text="خروج"
                 onClick={signOut}
               />
@@ -136,7 +158,7 @@ export function Header({
           ) : (
             <HeaderButton
               icon={User}
-              variant="dark"
+              variant="blush"
               label="تسجيل الدخول"
               text="تسجيل الدخول"
               onClick={onLoginClick}

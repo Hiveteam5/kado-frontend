@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CategoryChips } from "@/components/home/CategoryChips";
 import { DeliveredMessages } from "@/components/home/DeliveredMessages";
-import { HeroBanner } from "@/components/home/HeroBanner";
+import { Hero } from "@/components/home/Hero";
 import { LoadMore } from "@/components/home/LoadMore";
-import { MobileHeroCard } from "@/components/home/MobileHeroCard";
 import { PriceFilter, type PriceRange } from "@/components/home/PriceFilter";
 import { ProductGrid } from "@/components/home/ProductGrid";
 import { ResultsBar } from "@/components/home/ResultsBar";
@@ -63,8 +62,6 @@ export function HomePage() {
   const hasFilters =
     category !== ALL_CATEGORY_ID || price.min !== "" || price.max !== "";
 
-  const handleSendClick = () => console.log("send");
-
   const handleClearFilters = () => {
     setCategory(ALL_CATEGORY_ID);
     setPrice(EMPTY_PRICE);
@@ -89,32 +86,23 @@ export function HomePage() {
 
   return (
     <main className="flex flex-1 flex-col">
-      <Container className="flex flex-1 flex-col gap-8 pb-16 pt-6 lg:gap-10 lg:pt-7">
-        <MobileHeroCard className="lg:hidden" onSendClick={handleSendClick} />
-        <div className="max-lg:hidden">
-          <HeroBanner onSendClick={handleSendClick} />
-        </div>
+      <Hero />
 
-        <TrustStrip />
-
+      <Container className="flex flex-1 flex-col gap-8 pb-16 pt-10 lg:gap-12">
         <section
+          id="gifts"
           aria-labelledby="browse-title"
-          className="mt-6 flex flex-col gap-6 lg:mt-12"
+          className="flex scroll-mt-24 flex-col gap-6"
         >
-          <h2
-            id="browse-title"
-            className="font-display text-3xl leading-tight text-ribbon md:text-[38px]"
-          >
-            أهلاً، شو بدك تبعت اليوم؟
+          <h2 id="browse-title" className="sr-only">
+            الهدايا
           </h2>
-
+ 
           <CategoryChips
             categories={categoryOptions}
             value={category}
             onChange={setCategory}
           />
-
-          <PriceFilter value={price} onChange={setPrice} />
 
           <ResultsBar
             total={total}
@@ -122,7 +110,9 @@ export function HomePage() {
             onSortChange={setSort}
             hasFilters={hasFilters}
             onClearFilters={handleClearFilters}
-          />
+          >
+            <PriceFilter value={price} onChange={setPrice} />
+          </ResultsBar>
 
           {productsQuery.isPending ? (
             <p className="rounded-3xl bg-white p-8 text-center text-soft">
@@ -142,7 +132,7 @@ export function HomePage() {
           ) : (
             <div
               className={cn(
-                "flex flex-col gap-6 transition-opacity",
+                "flex flex-col gap-8 transition-opacity",
                 productsQuery.isPlaceholderData && "opacity-60",
               )}
             >
@@ -163,6 +153,8 @@ export function HomePage() {
         </section>
 
         <DeliveredMessages messages={MOCK_MESSAGES} />
+<TrustStrip />
+       
       </Container>
     </main>
   );

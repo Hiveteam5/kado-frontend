@@ -1,11 +1,10 @@
 import {
   Camera,
-  Gift,
+  Clock,
+  RefreshCw,
   ShieldCheck,
-  Truck,
   type LucideIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface TrustItem {
   icon: LucideIcon;
@@ -14,34 +13,45 @@ interface TrustItem {
 }
 
 const ITEMS: TrustItem[] = [
-  { icon: Truck, title: "توصيل لحد الباب", text: "بغزة وبالموعد" },
-  { icon: ShieldCheck, title: "دفع آمن من برّا", text: "تحويل بنكي أو محفظة" },
-  { icon: Camera, title: "صورة لحظة التسليم", text: "بتشوفو فرحتهم" },
-  { icon: Gift, title: "هدايا لكل مناسبة", text: "ورد، حلويات، كيك وأكثر" },
+  {
+    icon: ShieldCheck,
+    title: "دفع آمن من برّا",
+    text: "تحويل بنكي أو محفظة، وبنراجعه يدوياً",
+  },
+  {
+    icon: Clock,
+    title: "توصيل بالموعد",
+    text: "بتختار اليوم والفترة",
+  },
+  {
+    icon: Camera,
+    title: "صورة عند التسليم",
+    text: "بتشوف لحظة وصول الهدية",
+  },
+  {
+    icon: RefreshCw,
+    title: "استرداد مضمون",
+    text: "إذا وصلت غلط، مترجعلك",
+  },
 ];
 
 export function TrustStrip() {
   return (
-    <ul className="grid grid-cols-2 overflow-hidden rounded-3xl bg-white lg:grid-cols-4">
-      {ITEMS.map(({ icon: Icon, title, text }, index) => (
+    <ul className="grid grid-cols-2 gap-3 rounded-3xl border border-blush bg-white p-3 md:grid-cols-4 md:gap-4 md:p-5">
+      {ITEMS.map(({ icon: Icon, title, text }) => (
         <li
           key={title}
-          className={cn(
-            "flex flex-col items-start gap-3 border-blush p-4 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-4 min-[420px]:p-5",
-            index % 2 === 1 && "border-s",
-            index < 2 && "border-b lg:border-b-0",
-            index > 0 && "lg:border-s",
-          )}
+          className="flex flex-col items-start gap-2.5 rounded-2xl bg-mist/70 p-3 md:p-4"
         >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-ribbon md:size-12">
-            <Icon className="size-6" strokeWidth={2} aria-hidden="true" />
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-ribbon md:size-11">
+            <Icon className="size-5 md:size-6" strokeWidth={2} aria-hidden="true" />
           </span>
 
           <div className="flex flex-col gap-0.5">
-            <h3 className="text-base font-bold leading-6 text-ribbon md:text-[17px]">
+            <h3 className="text-sm font-bold leading-5 text-ribbon md:text-[17px] md:leading-6">
               {title}
             </h3>
-            <p className="text-sm leading-5 text-soft">{text}</p>
+            <p className="text-xs leading-5 text-soft md:text-sm">{text}</p>
           </div>
         </li>
       ))}
