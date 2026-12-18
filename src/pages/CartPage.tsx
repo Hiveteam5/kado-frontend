@@ -53,8 +53,8 @@ export function CartPage() {
   const handleCheckout = () => navigate("/checkout/recipient");
 
   return (
-    <main className="flex flex-1 flex-col">
-      <Container className="flex flex-1 flex-col gap-6 pb-16 pt-6 lg:pt-7">
+    <main className="flex min-w-0 flex-1 flex-col overflow-x-clip">
+      <Container className="flex min-w-0 flex-1 flex-col gap-6 pb-16 pt-6 lg:pt-7">
         {lines.length === 0 ? (
           <>
             <h1 className="font-display text-3xl text-ribbon md:text-4xl">
@@ -66,8 +66,8 @@ export function CartPage() {
           <>
             <CheckoutSteps current={1} />
 
-            <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-8">
-              <div className="flex flex-col gap-4">
+            <div className="grid min-w-0 gap-6 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-8">
+              <div className="flex min-w-0 flex-col gap-4">
                 <header className="flex flex-col gap-1">
                   <h1 className="font-display text-3xl text-ribbon md:text-4xl">
                     السلة
@@ -120,7 +120,7 @@ export function CartPage() {
                 </Link>
               </div>
 
-              <aside className="flex flex-col gap-4 lg:sticky lg:top-28">
+              <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-28">
                 <CouponField />
                 <OrderSummary
                   quote={quote}
