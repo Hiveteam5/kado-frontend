@@ -1,4 +1,4 @@
-
+import { ChevronLeft, Gift, ShieldCheck } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import type { CartQuote } from "@/types/cart";
 
@@ -25,6 +25,7 @@ export function OrderSummary({
   onCheckout,
 }: OrderSummaryProps) {
   const feeIsSet = quote?.service_fee_ils != null;
+  const availableItems = quote?.items.filter((i) => i.is_available) ?? [];
 
   return (
     <section
@@ -32,6 +33,47 @@ export function OrderSummary({
       className="flex flex-col gap-4 rounded-3xl border border-line bg-white p-5"
     >
       <h2 className="font-display text-2xl text-ribbon">ملخّص الطلب</h2>
+
+      {availableItems.length > 0 && (
+        <ul className="flex flex-col gap-3 border-b border-blush pb-4">
+          {availableItems.map((item, index) => (
+            <li
+              key={`${item.product_id}-${index}`}
+              className="flex items-center gap-3"
+            >
+              <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blush">
+                {item.image_url ? (
+                  <img
+                    src={item.image_url}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <Gift
+                    className="size-5 text-ribbon/60"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-bold text-cocoa">
+                  {item.name}
+                </p>
+                <p className="text-sm text-soft">{item.quantity}×</p>
+              </div>
+
+              <p className="shrink-0 text-sm font-medium text-ribbon">
+                {item.line_total_ils != null
+                  ? formatPrice(item.line_total_ils)
+                  : "—"}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <dl className="flex flex-col gap-3">
         <Row
@@ -72,14 +114,24 @@ export function OrderSummary({
         )}
       </div>
 
-            <button
+      <button
         type="button"
         disabled={!canCheckout || isUpdating}
         onClick={onCheckout}
-        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-ribbon px-6 text-lg font-bold text-white transition-opacity disabled:opacity-50"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-6 text-lg font-bold text-white transition-opacity disabled:opacity-50"
       >
-        كمّل الطلب
+        كمّل للمستلم
+        <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
       </button>
+
+      <p className="flex items-start gap-2 text-sm text-soft">
+        <ShieldCheck
+          className="mt-0.5 size-4 shrink-0 text-ribbon"
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+        دفعك آمن، وما بنحوّل للمتجر إلا بعد التسليم.
+      </p>
     </section>
   );
 }

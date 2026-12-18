@@ -1,5 +1,5 @@
 import { Store } from "lucide-react";
-import type { CartGroup } from "@/lib/cart";
+import { UNAVAILABLE_KEY, type CartGroup } from "@/lib/cart";
 import { CartLineItem } from "./CartLineItem";
 
 interface CartShopGroupProps {
@@ -13,15 +13,37 @@ export function CartShopGroup({
   onQuantityChange,
   onRemove,
 }: CartShopGroupProps) {
+  const isShop = group.key !== UNAVAILABLE_KEY;
+
   return (
     <section
       aria-label={group.title ?? "هدايا السلة"}
       className="overflow-hidden rounded-3xl border border-line bg-white"
     >
       {group.title && (
-        <header className="flex items-center gap-2 border-b border-blush bg-mist px-4 py-3">
-          <Store className="size-5 text-ribbon" strokeWidth={2} aria-hidden="true" />
-          <h2 className="text-base font-bold text-ribbon">{group.title}</h2>
+        <header className="flex items-center gap-3 border-b border-blush px-4 py-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blush text-ribbon">
+            <Store className="size-5" strokeWidth={2} aria-hidden="true" />
+          </span>
+
+          <div className="min-w-0">
+            <h2 className="truncate text-base font-bold text-ribbon">
+              {group.title}
+            </h2>
+            {isShop && (
+              <p className="text-sm text-soft">بيجهّز ويوصّل لحاله</p>
+            )}
+          </div>
+
+          {isShop && (
+            <span className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-medium text-ribbon">
+              شحنة منفصلة
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-ribbon"
+              />
+            </span>
+          )}
         </header>
       )}
 

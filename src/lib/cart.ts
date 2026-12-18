@@ -14,7 +14,7 @@ export interface CartGroup {
   entries: CartEntry[];
 }
 
-const UNAVAILABLE_KEY = "unavailable";
+export const UNAVAILABLE_KEY = "unavailable";
 const PENDING_KEY = "pending";
 
 /**
