@@ -4,6 +4,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
 import { HomePage } from "@/pages/HomePage";
@@ -38,6 +39,8 @@ function SiteLayout() {
 
   return (
     <div dir="rtl" className="flex min-h-screen flex-col bg-mist font-sans">
+      <ScrollToTop />
+
       <Header
         cartCount={itemCount}
         onSearch={handleSearch}
