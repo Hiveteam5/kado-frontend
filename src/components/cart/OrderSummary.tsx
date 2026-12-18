@@ -5,8 +5,13 @@ import type { CartQuote } from "@/types/cart";
 interface OrderSummaryProps {
   quote?: CartQuote;
   isUpdating: boolean;
-  canCheckout: boolean;
-  onCheckout: () => void;
+  canCheckout?: boolean;
+  /** بدون onCheckout ما بيطلع زر (شاشة المستلم زرها تحت الفورم) */
+  onCheckout?: () => void;
+  /** نص الزر: بالسلة "كمّل للمستلم" */
+  ctaLabel?: string;
+  /** عم نبعت للسيرفر: بنعطّل الزر عشان ما ينبعت مرتين */
+  isSubmitting?: boolean;
 }
 
 function Row({ label, value }: { label: string; value: string }) {
@@ -21,8 +26,10 @@ function Row({ label, value }: { label: string; value: string }) {
 export function OrderSummary({
   quote,
   isUpdating,
-  canCheckout,
+  canCheckout = false,
   onCheckout,
+  ctaLabel = "كمّل للمستلم",
+  isSubmitting = false,
 }: OrderSummaryProps) {
   const feeIsSet = quote?.service_fee_ils != null;
   const availableItems = quote?.items.filter((i) => i.is_available) ?? [];
@@ -93,7 +100,14 @@ export function OrderSummary({
         {quote && quote.discount_ils > 0 && (
           <Row label="الخصم" value={`-${formatPrice(quote.discount_ils)}`} />
         )}
-        <Row label="التوصيل" value="بنحسبه بعد ما تختار منطقة المستلم" />
+        <Row
+          label="التوصيل"
+          value={
+            quote?.delivery_fee_ils != null
+              ? formatPrice(quote.delivery_fee_ils)
+              : "بنحسبه بعد ما تختار منطقة المستلم"
+          }
+        />
       </dl>
 
       <div className="border-t border-blush pt-4">
@@ -114,15 +128,23 @@ export function OrderSummary({
         )}
       </div>
 
-      <button
-        type="button"
-        disabled={!canCheckout || isUpdating}
-        onClick={onCheckout}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-6 text-lg font-bold text-white transition-opacity disabled:opacity-50"
-      >
-        كمّل للمستلم
-        <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-      </button>
+      {onCheckout && (
+        <button
+          type="button"
+          disabled={!canCheckout || isUpdating || isSubmitting}
+          onClick={onCheckout}
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ribbon px-6 text-lg font-bold text-white transition-opacity disabled:opacity-50"
+        >
+          {isSubmitting ? "لحظة..." : ctaLabel}
+          {!isSubmitting && (
+            <ChevronLeft
+              className="size-5"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      )}
 
       <p className="flex items-start gap-2 text-sm text-soft">
         <ShieldCheck

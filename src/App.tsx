@@ -5,11 +5,13 @@ import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { CheckoutProvider } from "@/context/CheckoutProvider";
 import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { ProductPage } from "@/pages/ProductPage";
+import { RecipientPage } from "@/pages/RecipientPage";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -48,7 +50,9 @@ function SiteLayout() {
         onLoginClick={handleLogin}
       />
 
-      <Outlet />
+      <CheckoutProvider>
+        <Outlet />
+      </CheckoutProvider>
 
       <Footer />
       <BottomNav />
@@ -72,6 +76,8 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout/recipient" element={<RecipientPage />} />
+        <Route path="/checkout/payment" element={<Placeholder title="الدفع" />} />
         <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
         <Route path="/orders" element={<Placeholder title="طلباتي" />} />
       </Route>

@@ -1,5 +1,5 @@
 import { ChevronRight, ShoppingBag } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CartShopGroup } from "@/components/cart/CartShopGroup";
 import { CouponField } from "@/components/cart/CouponField";
 import { OrderSummary } from "@/components/cart/OrderSummary";
@@ -34,6 +34,7 @@ function EmptyCart() {
 }
 
 export function CartPage() {
+  const navigate = useNavigate();
   const { lines, itemCount, setQuantity, removeLine } = useCart();
   const { data: quote, isError, error, isFetching, refetch } =
     useCartQuote(lines);
@@ -48,10 +49,8 @@ export function CartPage() {
     quote?.items.flatMap((i) => (i.shop ? [i.shop.id] : [])),
   ).size;
 
-  const handleCheckout = () => {
-    // صفحة المستلم والتوصيل (شاشة 5) بتيجي بعد هاد
-    console.log("checkout", lines);
-  };
+  // صفحة المستلم بتحوّل للدخول لحالها لو الزبون مش داخل
+  const handleCheckout = () => navigate("/checkout/recipient");
 
   return (
     <main className="flex flex-1 flex-col">
@@ -109,12 +108,16 @@ export function CartPage() {
                 ))}
 
                 <Link
-  to="/"
-  className="inline-flex h-12 items-center justify-center gap-2 self-start rounded-full border-2 border-ribbon px-6 font-bold text-ribbon transition-colors hover:bg-ribbon hover:text-white"
->
-  <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />
-  كمّل التسوق
-</Link>
+                  to="/"
+                  className="inline-flex h-12 items-center justify-center gap-2 self-start rounded-full border-2 border-ribbon px-6 font-bold text-ribbon transition-colors hover:bg-ribbon hover:text-white"
+                >
+                  <ChevronRight
+                    className="size-5"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  كمّل التسوق
+                </Link>
               </div>
 
               <aside className="flex flex-col gap-4 lg:sticky lg:top-28">

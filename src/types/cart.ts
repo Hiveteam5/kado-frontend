@@ -1,4 +1,3 @@
-// ما بنخزّنه بمتصفح الزبون (localStorage)
 export interface CartLine {
   id: string; // معرّف السطر: نفس المنتج ممكن يكون بسطرين بملاحظات مختلفة
   productId: number;
@@ -22,7 +21,7 @@ export interface CartQuoteLineDto {
 export interface CartQuoteDto {
   items: CartQuoteLineDto[];
   subtotal_ils: string;
-  delivery_fee_ils: string | null; // دايماً null بالسلة، بنتجاهله
+  delivery_fee_ils: string | null; // null لو ما بعتنا area_id (مثل السلة)
   service_fee_ils: string | null;
   discount_ils: string;
   total_ils: string;
@@ -38,6 +37,7 @@ export interface CartQuoteLine
 export interface CartQuote {
   items: CartQuoteLine[]; // بنفس ترتيب سطور السلة
   subtotal_ils: number;
+  delivery_fee_ils: number | null; // null = المنطقة لسا ما انختارت
   service_fee_ils: number | null; // null = الرسوم لسا مش محددة
   discount_ils: number;
   total_ils: number;
