@@ -72,3 +72,19 @@ export function quickDays(): QuickDay[] {
 /** "2026-12-25" → "25/12" */
 export const formatShortDate = (iso: string): string =>
   `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
+
+/** "بكرا · 12 – 3" أو "25/12 · 4 – 7" أو "أقرب وقت" */
+export function describeDelivery(
+  date: string | null,
+  slot: DeliverySlot | null,
+): string {
+  const slotInfo = DELIVERY_SLOTS.find((s) => s.value === slot);
+
+  let dayText = "أقرب وقت";
+  if (date !== null) {
+    dayText =
+      date === addDays(gazaToday(), 1) ? "بكرا" : formatShortDate(date);
+  }
+
+  return slotInfo ? `${dayText} · ${slotInfo.hours}` : dayText;
+}

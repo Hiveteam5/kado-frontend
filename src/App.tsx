@@ -10,8 +10,10 @@ import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
+import { PaymentPage } from "@/pages/PaymentPage";
 import { ProductPage } from "@/pages/ProductPage";
 import { RecipientPage } from "@/pages/RecipientPage";
+import { ConfirmationPage } from "@/pages/ConfirmationPage";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -77,7 +79,12 @@ export default function App() {
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout/recipient" element={<RecipientPage />} />
-        <Route path="/checkout/payment" element={<Placeholder title="الدفع" />} />
+        <Route path="/checkout/payment" element={<PaymentPage />} />
+        <Route path="/checkout/payment/:code" element={<PaymentPage />} />
+                <Route
+          path="/checkout/confirmation/:code"
+          element={<ConfirmationPage />}
+        />
         <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
         <Route path="/orders" element={<Placeholder title="طلباتي" />} />
       </Route>

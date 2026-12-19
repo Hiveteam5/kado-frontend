@@ -75,6 +75,35 @@ export function apiPost<T>(
   });
 }
 
+export function apiPatch<T>(
+  path: string,
+  body: unknown,
+  signal?: AbortSignal,
+  token?: string,
+): Promise<T> {
+  return request<T>(path, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...authHeader(token) },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+/** رفع ملفات (multipart/form-data): ما منحط Content-Type، المتصفح بيحطه */
+export function apiPostForm<T>(
+  path: string,
+  form: FormData,
+  signal?: AbortSignal,
+  token?: string,
+): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    headers: authHeader(token),
+    body: form,
+    signal,
+  });
+}
+
 export function apiDelete<T = void>(
   path: string,
   signal?: AbortSignal,
