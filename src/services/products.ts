@@ -19,7 +19,7 @@ export interface ProductsQuery {
 }
 
 /* السيرفر بيرجع السعر نص ("50.00") والمفضلة ممكن تغيب */
-function toProduct(dto: ProductDto): Product {
+export function toProduct(dto: ProductDto): Product {
   return {
     ...dto,
     price_ils: Number(dto.price_ils),

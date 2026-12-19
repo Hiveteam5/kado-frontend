@@ -9,8 +9,10 @@ import { QuantityStepper } from "@/components/product/QuantityStepper";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { useCart } from "@/hooks/useCart";
 import { useCategories } from "@/hooks/useCategories";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useProduct } from "@/hooks/useProduct";
 import { ApiError } from "@/lib/http";
+import { cn } from "@/lib/utils";
 import type { ProductDetail } from "@/types/product";
 
 interface ProductViewProps {
@@ -20,11 +22,13 @@ interface ProductViewProps {
 
 function ProductView({ product, categoryName }: ProductViewProps) {
   const { addItem } = useCart();
+  const { favoriteIds, toggle } = useFavorites();
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState("");
   const [cartFull, setCartFull] = useState(false);
 
   const total = Number((product.price_ils * quantity).toFixed(2));
+  const isFavorite = favoriteIds.has(product.id);
 
   const handleAddToCart = () => {
     const added = addItem({
@@ -36,9 +40,16 @@ function ProductView({ product, categoryName }: ProductViewProps) {
     setCartFull(!added);
   };
 
-  /* مؤقت: المفضلة بدها تسجيل دخول */
+  /* مش مسجّلة؟ الـ hook بيرسلها للدخول وبيضيف الهدية بعد ما ترجع */
   const handleFavorite = () =>
-    console.log("favorite requires login", product.id);
+    toggle({
+      id: product.id,
+      name: product.name,
+      image_url: product.images[0] ?? null,
+      price_ils: product.price_ils,
+      shop: product.shop,
+      category_id: product.category_id,
+    });
 
   return (
     <div className="flex flex-col gap-6">
@@ -152,11 +163,16 @@ function ProductView({ product, categoryName }: ProductViewProps) {
               {/* زر المفضلة دائرة بأيقونة بس بكل الأحجام */}
               <button
                 type="button"
-                aria-label="أضف للمفضلة"
+                aria-label={isFavorite ? "شيل من المفضلة" : "أضف للمفضلة"}
+                aria-pressed={isFavorite}
                 onClick={handleFavorite}
                 className="flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-ribbon text-ribbon transition-colors hover:bg-blush"
               >
-                <Heart className="size-5" strokeWidth={2} aria-hidden="true" />
+                <Heart
+                  className={cn("size-5", isFavorite && "fill-ribbon")}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </div>

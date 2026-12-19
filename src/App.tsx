@@ -17,6 +17,7 @@ import { PaymentPage } from "@/pages/PaymentPage";
 import { ProductPage } from "@/pages/ProductPage";
 import { RecipientPage } from "@/pages/RecipientPage";
 import { OrderDetailsPage } from "@/pages/OrderDetailsPage";
+import { FavoritesPage } from "@/pages/FavoritesPage";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -95,7 +96,7 @@ export default function App() {
             path="/orders/:code"
                         element={<OrderDetailsPage />}
           />
-          <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
         </Route>
       </Route>
     </Routes>

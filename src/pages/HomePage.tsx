@@ -18,6 +18,7 @@ import { DEFAULT_SORT, type SortKey } from "@/config/sort";
 import { useCart } from "@/hooks/useCart";
 import { useCategories } from "@/hooks/useCategories";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useProducts, type ProductsFilters } from "@/hooks/useProducts";
 import { ApiError } from "@/lib/http";
 import { MOCK_MESSAGES } from "@/lib/mock-messages";
@@ -58,6 +59,7 @@ export function HomePage() {
   const total = productsQuery.data?.total ?? 0;
 
   const { addItem } = useCart();
+  const { toggle, markFavorites } = useFavorites();
 
   const hasFilters =
     category !== ALL_CATEGORY_ID || price.min !== "" || price.max !== "";
@@ -75,9 +77,11 @@ export function HomePage() {
     }
   };
 
-  /* مؤقت: المفضلة بدها تسجيل دخول */
-  const handleToggleFavorite = (id: number) =>
-    console.log("favorite requires login", id);
+  /* مش مسجّلة؟ الـ hook بيرسلها للدخول وبيضيف الهدية بعد ما ترجع */
+  const handleToggleFavorite = (id: number) => {
+    const product = products.find((p) => p.id === id);
+    if (product) toggle(product);
+  };
 
   const errorMessage =
     productsQuery.error instanceof ApiError
@@ -97,7 +101,7 @@ export function HomePage() {
           <h2 id="browse-title" className="sr-only">
             الهدايا
           </h2>
- 
+
           <CategoryChips
             categories={categoryOptions}
             value={category}
@@ -137,7 +141,7 @@ export function HomePage() {
               )}
             >
               <ProductGrid
-                products={products}
+                products={markFavorites(products)}
                 topSellerIds={[1, 6]}
                 onToggleFavorite={handleToggleFavorite}
                 onAdd={handleAdd}
@@ -153,8 +157,7 @@ export function HomePage() {
         </section>
 
         <DeliveredMessages messages={MOCK_MESSAGES} />
-<TrustStrip />
-       
+        <TrustStrip />
       </Container>
     </main>
   );

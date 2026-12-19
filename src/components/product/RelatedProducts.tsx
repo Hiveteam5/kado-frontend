@@ -1,5 +1,6 @@
 import { ProductCard } from "@/components/home/ProductCard";
 import { useCart } from "@/hooks/useCart";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useRelatedProducts } from "@/hooks/useRelatedProducts";
 
 interface RelatedProductsProps {
@@ -12,6 +13,7 @@ export function RelatedProducts({
   excludeId,
 }: RelatedProductsProps) {
   const { addItem } = useCart();
+  const { toggle, markFavorites } = useFavorites();
   const { data: products } = useRelatedProducts(categoryId, excludeId);
 
   // ما بنعطّل الصفحة: لو لسا بيحمّل أو صار خطأ أو ما في منتجات مشابهة، ما بنعرض القسم
@@ -28,9 +30,10 @@ export function RelatedProducts({
     });
   };
 
-  /* مؤقت: المفضلة بدها تسجيل دخول (نفس سلوك صفحة المنتج) */
-  const handleFavorite = (id: number) =>
-    console.log("favorite requires login", id);
+  const handleFavorite = (id: number) => {
+    const product = products.find((item) => item.id === id);
+    if (product) toggle(product);
+  };
 
   return (
     <section aria-labelledby="related-title" className="mt-6 flex flex-col gap-5">
@@ -42,7 +45,7 @@ export function RelatedProducts({
       </h2>
 
       <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        {products.map((product) => (
+        {markFavorites(products).map((product) => (
           <li key={product.id}>
             <ProductCard
               product={product}

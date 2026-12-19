@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Gift, Heart, LogOut, Search, User, X } from "lucide-react";
 
 import logo from "@/assets/kado-logo-light.png";
 import { NAV_ITEMS } from "@/config/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { useFavorites } from "@/hooks/useFavorites";
 import { cn } from "@/lib/utils";
 
 import { Container } from "./Container";
@@ -14,27 +15,28 @@ import { SearchField } from "./SearchField";
 
 interface HeaderProps {
   cartCount?: number;
-  favoritesCount?: number;
   onSearch?: (query: string) => void;
   onCartClick?: () => void;
   onLoginClick?: () => void;
-  onFavoritesClick?: () => void;
 }
 
 export function Header({
   cartCount = 0,
-  favoritesCount = 0,
   onSearch,
   onCartClick,
   onLoginClick,
-  onFavoritesClick,
 }: HeaderProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   const { session, me, isBlocked, signOut } = useAuth();
   const isLoggedIn = Boolean(session) && !isBlocked;
   const firstName = me?.name?.trim().split(/\s+/)[0];
+
+  /* العدّاد من قائمة المفضلة نفسها (بتكون فاضية لو مش مسجّلة) */
+  const { favorites } = useFavorites();
+  const favoritesCount = favorites.length;
 
   useEffect(() => {
     if (searchOpen) searchRef.current?.querySelector("input")?.focus();
@@ -117,7 +119,7 @@ export function Header({
                 : "المفضلة"
             }
             badge={favoritesCount > 0 ? favoritesCount : undefined}
-            onClick={onFavoritesClick}
+            onClick={() => navigate("/favorites")}
             className="max-md:hidden"
           />
 
@@ -133,7 +135,7 @@ export function Header({
             <>
               {firstName && (
                 <Link
-                  to="/profile"
+                  to="/orders"
                   className="hidden h-10 max-w-[160px] items-center gap-2 rounded-full border border-white/25 bg-white/10 pe-4 ps-1.5 text-sm font-medium text-white transition hover:bg-white/15 lg:inline-flex xl:h-11"
                 >
                   <span
