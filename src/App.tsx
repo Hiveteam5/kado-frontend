@@ -1,5 +1,6 @@
 import { Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
+import { AccountLayout } from "@/components/account/AccountLayout";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
@@ -8,12 +9,14 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CheckoutProvider } from "@/context/CheckoutProvider";
 import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
+import { ConfirmationPage } from "@/pages/ConfirmationPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
+import { OrdersPage } from "@/pages/OrdersPage";
 import { PaymentPage } from "@/pages/PaymentPage";
 import { ProductPage } from "@/pages/ProductPage";
 import { RecipientPage } from "@/pages/RecipientPage";
-import { ConfirmationPage } from "@/pages/ConfirmationPage";
+import { OrderDetailsPage } from "@/pages/OrderDetailsPage";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -81,12 +84,19 @@ export default function App() {
         <Route path="/checkout/recipient" element={<RecipientPage />} />
         <Route path="/checkout/payment" element={<PaymentPage />} />
         <Route path="/checkout/payment/:code" element={<PaymentPage />} />
-                <Route
+        <Route
           path="/checkout/confirmation/:code"
           element={<ConfirmationPage />}
         />
-        <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
-        <Route path="/orders" element={<Placeholder title="طلباتي" />} />
+
+        <Route element={<AccountLayout />}>
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route
+            path="/orders/:code"
+                        element={<OrderDetailsPage />}
+          />
+          <Route path="/favorites" element={<Placeholder title="المفضلة" />} />
+        </Route>
       </Route>
     </Routes>
   );

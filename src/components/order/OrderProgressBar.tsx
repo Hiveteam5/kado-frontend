@@ -1,12 +1,5 @@
+import { ORDER_STEPS } from "@/config/orders";
 import { cn } from "@/lib/utils";
-
-export const ORDER_STEPS = [
-  "تم الطلب",
-  "تأكيد الدفع",
-  "المتجر بيجهّز",
-  "بالطريق",
-  "وصلت",
-] as const;
 
 interface OrderProgressBarProps {
   /** رقم الخطوة الحالية من 1 لـ 5 */
