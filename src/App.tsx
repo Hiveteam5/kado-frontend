@@ -2,7 +2,6 @@ import { Outlet, Route, Routes, useLocation, useNavigate } from "react-router-do
 
 import { AccountLayout } from "@/components/account/AccountLayout";
 import { BottomNav } from "@/components/layout/BottomNav";
-import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
@@ -10,24 +9,14 @@ import { CheckoutProvider } from "@/context/CheckoutProvider";
 import { useCart } from "@/hooks/useCart";
 import { CartPage } from "@/pages/CartPage";
 import { ConfirmationPage } from "@/pages/ConfirmationPage";
+import { FavoritesPage } from "@/pages/FavoritesPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
+import { OrderDetailsPage } from "@/pages/OrderDetailsPage";
 import { OrdersPage } from "@/pages/OrdersPage";
 import { PaymentPage } from "@/pages/PaymentPage";
 import { ProductPage } from "@/pages/ProductPage";
 import { RecipientPage } from "@/pages/RecipientPage";
-import { OrderDetailsPage } from "@/pages/OrderDetailsPage";
-import { FavoritesPage } from "@/pages/FavoritesPage";
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <main className="flex-1 py-16 text-cocoa">
-      <Container>
-        <h1 className="text-3xl">{title}</h1>
-      </Container>
-    </main>
-  );
-}
 
 /* الهيدر والفوتر وشريط التنقل: لكل الصفحات إلا الدخول */
 function SiteLayout() {
@@ -92,10 +81,7 @@ export default function App() {
 
         <Route element={<AccountLayout />}>
           <Route path="/orders" element={<OrdersPage />} />
-          <Route
-            path="/orders/:code"
-                        element={<OrderDetailsPage />}
-          />
+          <Route path="/orders/:code" element={<OrderDetailsPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
         </Route>
       </Route>
