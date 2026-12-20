@@ -49,6 +49,10 @@ interface RecipientFormProps {
   onChange: (field: keyof RecipientFormValues, value: string) => void;
   /** لما الزبون يطلع من الحقل */
   onBlur: (field: keyof RecipientFormValues) => void;
+  /** عنوان البطاقة (بالتعديل: "تعديل المستلم") */
+  title?: string;
+  /** أزرار تحت الحقول (حفظ وإلغاء بالتعديل) */
+  actions?: React.ReactNode;
 }
 
 export function RecipientForm({
@@ -59,6 +63,8 @@ export function RecipientForm({
   isAreasError,
   onChange,
   onBlur,
+  title = "العنوان",
+  actions,
 }: RecipientFormProps) {
   const selectedArea = areas.find((a) => String(a.id) === values.areaId);
 
@@ -95,7 +101,7 @@ export function RecipientForm({
   };
 
   return (
-    <CheckoutSection title="العنوان">
+    <CheckoutSection title={title}>
       <div className="grid gap-4 md:grid-cols-2">
         {text("name", "اسم المستلم", {
           placeholder: "مثلاً: أم محمد",
@@ -166,6 +172,8 @@ export function RecipientForm({
           maxLength: RECIPIENT_LIMITS.landmark,
         })}
       </div>
+
+      {actions && <div className="border-t border-blush pt-4">{actions}</div>}
     </CheckoutSection>
   );
 }

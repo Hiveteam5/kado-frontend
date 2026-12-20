@@ -1,4 +1,5 @@
 // ===== المناطق والمستلمين (كما من الـ API) =====
+// ===== المناطق والمستلمين (كما من الـ API) =====
 export interface AreaDto {
   id: number;
   name: string;
@@ -33,6 +34,17 @@ export interface NewRecipientInput {
   address: string;
   landmark?: string;
   relation?: string;
+}
+
+// جسم PATCH /me/recipients/:id: بس الحقول اللي تغيّرت (واحد على الأقل).
+// landmark و relation بتنمسح بـ null، والباقي ما بينمسح.
+export interface UpdateRecipientInput {
+  name?: string;
+  phone?: string;
+  area_id?: number;
+  address?: string;
+  landmark?: string | null;
+  relation?: string | null;
 }
 
 // ===== اختيارات الزبون بشاشة المستلم والتوصيل =====

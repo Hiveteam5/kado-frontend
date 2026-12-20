@@ -1,4 +1,8 @@
-import type { NewRecipientInput } from "@/types/checkout";
+import type {
+  NewRecipientInput,
+  Recipient,
+  UpdateRecipientInput,
+} from "@/types/checkout";
 
 export interface RecipientFormValues {
   name: string;
@@ -32,6 +36,7 @@ export const RECIPIENT_LIMITS = {
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const PHONE_PATTERN = /^\+\d{8,15}$/;
+const LOCAL_PREFIX = "+970";
 
 /** 0599123456 / 599123456 / 00970599123456 / +970599123456 كلها بتصير +970599123456 */
 export function normalizePhone(raw: string): string {
@@ -41,8 +46,8 @@ export function normalizePhone(raw: string): string {
 
   if (digits.startsWith("+")) return digits;
   if (digits.startsWith("00")) return `+${digits.slice(2)}`;
-  if (digits.startsWith("0")) return `+970${digits.slice(1)}`;
-  return `+970${digits}`;
+  if (digits.startsWith("0")) return `${LOCAL_PREFIX}${digits.slice(1)}`;
+  return `${LOCAL_PREFIX}${digits}`;
 }
 
 export function validateRecipientForm(
@@ -74,4 +79,51 @@ export function toNewRecipientInput(
     ...(landmark && { landmark }),
     ...(relation && { relation }),
   };
+}
+
+/** +970599123456 → 0599123456 (الشكل اللي بيكتبه الزبون) */
+function toLocalPhone(phone: string): string {
+  return phone.startsWith(LOCAL_PREFIX)
+    ? `0${phone.slice(LOCAL_PREFIX.length)}`
+    : phone;
+}
+
+/** مستلم محفوظ → قيم الفورم (لتعديله) */
+export function recipientToFormValues(
+  recipient: Recipient,
+): RecipientFormValues {
+  return {
+    name: recipient.name,
+    relation: recipient.relation ?? "",
+    phone: toLocalPhone(recipient.phone),
+    areaId: String(recipient.area.id),
+    address: recipient.address,
+    landmark: recipient.landmark ?? "",
+  };
+}
+
+/**
+ * جسم PATCH: بس الحقول اللي تغيّرت عن المحفوظ.
+ * علامة مميزة وصلة القرابة لما بتنفضّى بتنبعت null (هيك الـ API بيمسحها).
+ * بيرجّع null إذا ما تغيّر شي (الـ API بيرفض جسم فاضي).
+ */
+export function toUpdateRecipientInput(
+  values: RecipientFormValues,
+  original: Recipient,
+): UpdateRecipientInput | null {
+  const next = toNewRecipientInput(values);
+  const changes: UpdateRecipientInput = {};
+
+  if (next.name !== original.name) changes.name = next.name;
+  if (next.phone !== original.phone) changes.phone = next.phone;
+  if (next.area_id !== original.area.id) changes.area_id = next.area_id;
+  if (next.address !== original.address) changes.address = next.address;
+  if ((next.landmark ?? null) !== (original.landmark ?? null)) {
+    changes.landmark = next.landmark ?? null;
+  }
+  if ((next.relation ?? null) !== (original.relation ?? null)) {
+    changes.relation = next.relation ?? null;
+  }
+
+  return Object.keys(changes).length > 0 ? changes : null;
 }

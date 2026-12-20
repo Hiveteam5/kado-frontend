@@ -1,10 +1,11 @@
-import { apiGet, apiPost } from "@/lib/http";
+import { apiGet, apiPatch, apiPost } from "@/lib/http";
 import type {
   Area,
   AreaDto,
   NewRecipientInput,
   Recipient,
   RecipientDto,
+  UpdateRecipientInput,
 } from "@/types/checkout";
 
 const toArea = (dto: AreaDto): Area => ({
@@ -45,6 +46,21 @@ export async function createRecipient(
   const dto = await apiPost<RecipientDto>(
     "/me/recipients",
     input,
+    undefined,
+    token,
+  );
+  return toRecipient(dto);
+}
+
+/** PATCH /me/recipients/:id (الطلبات القديمة بتحتفظ ببيانات المستلم وقت الطلب) */
+export async function updateRecipient(
+  id: number,
+  changes: UpdateRecipientInput,
+  token: string,
+): Promise<Recipient> {
+  const dto = await apiPatch<RecipientDto>(
+    `/me/recipients/${id}`,
+    changes,
     undefined,
     token,
   );

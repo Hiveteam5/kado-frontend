@@ -15,21 +15,20 @@ import { useCart } from "@/hooks/useCart";
 import { useCartQuote } from "@/hooks/useCartQuote";
 import { useCheckout } from "@/hooks/useCheckout";
 import { useCreateRecipient } from "@/hooks/useCreateRecipient";
+import { useRecipientForm } from "@/hooks/useRecipientForm";
 import { useRecipients } from "@/hooks/useRecipients";
+import { useUpdateRecipient } from "@/hooks/useUpdateRecipient";
+import { ApiError } from "@/lib/http";
 import {
-  EMPTY_RECIPIENT_FORM,
+  recipientToFormValues,
   toNewRecipientInput,
-  validateRecipientForm,
-  type RecipientFormErrors,
-  type RecipientFormValues,
+  toUpdateRecipientInput,
 } from "@/lib/recipient";
 
 type Mode = "saved" | "new";
-type FormField = keyof RecipientFormValues;
 
 const PAGE_PATH = "/checkout/recipient";
 const NEXT_PATH = "/checkout/payment";
-const ALL_FIELDS = Object.keys(EMPTY_RECIPIENT_FORM) as FormField[];
 
 function Notice({ children }: { children: React.ReactNode }) {
   return (
@@ -59,10 +58,14 @@ export function RecipientPage() {
   const recipientsQuery = useRecipients();
   const areasQuery = useAreas();
   const createRecipient = useCreateRecipient();
+  const updateRecipient = useUpdateRecipient();
+
+  // فورم المستلم الجديد وفورم تعديل المحفوظ منفصلين، حتى ما يضيع اللي انكتب بأحدهم
+  const newForm = useRecipientForm();
+  const editForm = useRecipientForm();
 
   const [chosenMode, setChosenMode] = useState<Mode | null>(null);
-  const [form, setForm] = useState<RecipientFormValues>(EMPTY_RECIPIENT_FORM);
-  const [touched, setTouched] = useState<ReadonlySet<FormField>>(new Set());
+  const [isEditing, setIsEditing] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const recipients = recipientsQuery.data ?? [];
@@ -71,68 +74,107 @@ export function RecipientPage() {
     mode === "saved"
       ? (recipients.find((r) => r.id === recipientId) ?? recipients[0])
       : undefined;
-
-  // الأخطاء بتنحسب من الفورم نفسه، وبتنعرض بس للحقول اللي انلمست
-  const formErrors = validateRecipientForm(form);
-  const isFormValid = Object.keys(formErrors).length === 0;
-  const visibleErrors = Object.fromEntries(
-    Object.entries(formErrors).filter(([field]) =>
-      touched.has(field as FormField),
-    ),
-  ) as RecipientFormErrors;
+  const isEditingSaved = mode === "saved" && isEditing && Boolean(selected);
 
   // منطقة المستلم: بتخلّي السيرفر يحسب رسوم التوصيل بالملخّص
   const areaId =
     mode === "saved"
       ? selected?.area.id
-      : form.areaId
-        ? Number(form.areaId)
+      : newForm.values.areaId
+        ? Number(newForm.values.areaId)
         : undefined;
 
   const { data: quote, isFetching } = useCartQuote(lines, areaId);
   const hasUnavailable = quote?.items.some((i) => !i.is_available) ?? false;
-  const isSubmitting = createRecipient.isPending;
+  const isSubmitting = createRecipient.isPending || updateRecipient.isPending;
   const canContinue =
     !hasUnavailable &&
     !isSubmitting &&
-    (mode === "saved" ? Boolean(selected) : isFormValid);
-
-  const handleFormChange = (field: FormField, value: string) =>
-    setForm((prev) => ({ ...prev, [field]: value }));
-
-  const handleBlur = (field: FormField) =>
-    setTouched((prev) => new Set(prev).add(field));
+    !isEditingSaved &&
+    (mode === "saved" ? Boolean(selected) : newForm.isValid);
 
   const handleSelect = (id: number) => {
     setChosenMode("saved");
     setRecipientId(id);
+    setIsEditing(false);
+    setSubmitError(null);
+  };
+
+  const handleNew = () => {
+    setChosenMode("new");
+    setIsEditing(false);
+    setSubmitError(null);
+  };
+
+  const handleStartEdit = () => {
+    if (!selected) return;
+    editForm.reset(recipientToFormValues(selected));
+    setSubmitError(null);
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setSubmitError(null);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!selected) return;
+    setSubmitError(null);
+
+    if (!editForm.isValid) {
+      editForm.touchAll();
+      return;
+    }
+
+    // الـ API بيرفض جسم فاضي، فلو ما تغيّر شي بنسكّر التعديل وبس
+    const changes = toUpdateRecipientInput(editForm.values, selected);
+    if (!changes) {
+      setIsEditing(false);
+      return;
+    }
+
+    try {
+      await updateRecipient.mutateAsync({ id: selected.id, changes });
+      setIsEditing(false);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) {
+        // انحذف من مكان ثاني: بنحدّث القائمة
+        setIsEditing(false);
+        void recipientsQuery.refetch();
+        setSubmitError("هالمستلم ما عاد موجود، حدّثنا القائمة.");
+        return;
+      }
+      setSubmitError(
+        error instanceof Error ? error.message : "ما قدرنا نحفظ التعديل",
+      );
+    }
   };
 
   const handleContinue = async () => {
     setSubmitError(null);
 
     if (mode === "saved") {
-      if (!selected) return;
+      if (!selected || isEditingSaved) return;
       setRecipientId(selected.id);
       navigate(NEXT_PATH);
       return;
     }
 
     // احتياط: الزر معطّل لو الفورم مش كامل، بس لو انضغط بنظهر كل الأخطاء
-    if (!isFormValid) {
-      setTouched(new Set(ALL_FIELDS));
+    if (!newForm.isValid) {
+      newForm.touchAll();
       return;
     }
 
     try {
       const recipient = await createRecipient.mutateAsync(
-        toNewRecipientInput(form),
+        toNewRecipientInput(newForm.values),
       );
       // صار مستلم محفوظ: لو رجعت للصفحة ما بنكرّره
       setRecipientId(recipient.id);
       setChosenMode("saved");
-      setForm(EMPTY_RECIPIENT_FORM);
-      setTouched(new Set());
+      newForm.reset();
       navigate(NEXT_PATH);
     } catch (error) {
       setSubmitError(
@@ -151,6 +193,27 @@ export function RecipientPage() {
     return <Notice>تم إيقاف هذا الحساب، تواصل مع الدعم.</Notice>;
   }
   if (lines.length === 0) return <Navigate to="/cart" replace />;
+
+  const editActions = (
+    <div className="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        onClick={handleSaveEdit}
+        disabled={updateRecipient.isPending}
+        className="inline-flex h-11 items-center justify-center rounded-full bg-ribbon px-6 font-bold text-white transition-colors disabled:cursor-not-allowed disabled:bg-blush disabled:text-ribbon/50"
+      >
+        {updateRecipient.isPending ? "لحظة..." : "حفظ التعديل"}
+      </button>
+      <button
+        type="button"
+        onClick={handleCancelEdit}
+        disabled={updateRecipient.isPending}
+        className="inline-flex h-11 items-center justify-center rounded-full border-2 border-ribbon px-6 font-bold text-ribbon transition-colors hover:bg-ribbon hover:text-white disabled:opacity-60"
+      >
+        إلغاء
+      </button>
+    </div>
+  );
 
   return (
     <main className="flex flex-1 flex-col">
@@ -190,21 +253,38 @@ export function RecipientPage() {
                     selectedId={selected?.id ?? null}
                     isNewSelected={mode === "new"}
                     onSelect={handleSelect}
-                    onNew={() => setChosenMode("new")}
+                    onNew={handleNew}
                   />
                 )}
 
                 {mode === "saved" && selected ? (
-                  <RecipientDetails recipient={selected} />
+                  isEditing ? (
+                    <RecipientForm
+                      title="تعديل المستلم"
+                      values={editForm.values}
+                      errors={editForm.visibleErrors}
+                      areas={areasQuery.data ?? []}
+                      isAreasLoading={areasQuery.isPending}
+                      isAreasError={areasQuery.isError}
+                      onChange={editForm.setField}
+                      onBlur={editForm.touch}
+                      actions={editActions}
+                    />
+                  ) : (
+                    <RecipientDetails
+                      recipient={selected}
+                      onEdit={handleStartEdit}
+                    />
+                  )
                 ) : (
                   <RecipientForm
-                    values={form}
-                    errors={visibleErrors}
+                    values={newForm.values}
+                    errors={newForm.visibleErrors}
                     areas={areasQuery.data ?? []}
                     isAreasLoading={areasQuery.isPending}
                     isAreasError={areasQuery.isError}
-                    onChange={handleFormChange}
-                    onBlur={handleBlur}
+                    onChange={newForm.setField}
+                    onBlur={newForm.touch}
                   />
                 )}
               </>
@@ -241,8 +321,8 @@ export function RecipientPage() {
                 disabled={!canContinue}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ribbon px-8 text-lg font-bold text-white transition-colors disabled:cursor-not-allowed disabled:bg-blush disabled:text-ribbon/50"
               >
-                {isSubmitting ? "لحظة..." : "كمّل للدفع"}
-                {!isSubmitting && (
+                {createRecipient.isPending ? "لحظة..." : "كمّل للدفع"}
+                {!createRecipient.isPending && (
                   <ChevronLeft
                     className="size-5"
                     strokeWidth={2.5}
