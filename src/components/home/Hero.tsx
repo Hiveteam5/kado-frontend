@@ -1,116 +1,91 @@
-import { ArrowLeft } from 'lucide-react'
-import giftImage from '@/assets/hero-gift.webp'
-import ribbonImage from '@/assets/hero-ribbon.webp'
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 
-/* نجمة بأربع رؤوس (مثل تصميم فيجما) */
-function Sparkle({
-  left,
-  top,
-  size,
-  delay = 0,
-  tone = 'white',
-  desktopOnly = false,
-}: {
-  left: string
-  top: string
-  size: number
-  delay?: number
-  tone?: 'white' | 'blush'
-  desktopOnly?: boolean
-}) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      style={{ left, top, animationDelay: `${delay}s` }}
-      className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 opacity-80 motion-safe:animate-[twinkle_3.2s_ease-in-out_infinite] ${
-        tone === 'white' ? 'fill-[#fffafa]' : 'fill-blush'
-      } ${desktopOnly ? 'hidden md:block' : ''}`}
-    >
-      <path d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z" />
-    </svg>
-  )
-}
+import { Container } from "@/components/layout/Container";
 
-/* نجوم على كامل الهيرو (4). left/top نسبة من القسم كله */
-const HERO_SPARKLES = [
-  { left: '4%',  top: '38%', size: 14, delay: 1.2, tone: 'blush' },
-  { left: '47%', top: '18%', size: 22, delay: 0.3, tone: 'white' },
-  { left: '45%', top: '78%', size: 20, delay: 0.9, tone: 'white' },
-  { left: '75%', top: '4%',  size: 18, delay: 1.0, tone: 'white', desktopOnly: true },
-] as const
+/* ⚠ اصدّري صورة الهيرو من فيجما (الطبقة image 1) كـ WebP وحطيها بهالمسار */
+import heroImage from "@/assets/hero-gifts.jpg";
 
-/* نجمتان حول الصندوق (بتتحرك معه). left/top نسبة من صورة الصندوق */
-const BOX_SPARKLES = [
-  { left: '116%', top: '22%', size: 24, delay: 0,   tone: 'white' },
-  { left: '-8%',  top: '68%', size: 24, delay: 1.4, tone: 'white' },
-] as const
+/* هالة كريمية حول النص بالموبايل بس، عشان يقرأ فوق الصورة بدون ما نخبّيها */
+const MOBILE_TEXT_GLOW =
+  "max-md:[text-shadow:0_0_14px_var(--color-cream),0_0_6px_var(--color-cream)]";
 
 export function Hero() {
   return (
     <section
       aria-label="كادو"
-      className="relative isolate mb-8 overflow-hidden bg-linear-to-r from-ribbon via-ribbon-deep to-ribbon-deep text-[#fffafa] md:mb-12"
+      /* -mt = ارتفاع الهيدر العائم (88 / 96)، عشان الهيرو يطلع تحته */
+      className="relative isolate -mt-[88px] overflow-hidden bg-cream text-ribbon xl:-mt-[96px]"
     >
-      {/* الشريط: غلاف بيدور حول نقطة عند الصندوق (20% من اليسار) */}
+      {/* الصورة: خلفية كاملة بالموبايل، وعلى اليسار بالديسكتوب وبتخفت نحو النص.
+          object-[20%_center] بالموبايل بتظهر الجزء اليساري من الصورة.
+          لإظهار جزء ثاني غيّري 20% (0% = أقصى اليسار، 100% = أقصى اليمين) */}
+      <img
+        src={heroImage}
+        alt="علبة هدية بشريطة عنّابية مع عطر وساعة وورد"
+        fetchPriority="high"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[20%_center] md:inset-y-0 md:left-0 md:right-auto md:w-[62%] md:object-left md:[mask-image:linear-gradient(to_right,#000_50%,transparent)] md:[-webkit-mask-image:linear-gradient(to_right,#000_50%,transparent)]"
+      />
+
+      {/* طبقة كريمية بالموبايل: الصورة بتبان تحت النص كخلفية باهتة وبتذوب بالصفحة تحت.
+          لتوضيح الصورة أكتر قلّلي via-cream/60 (مثلاً /45)، ولتخفيتها زيديه */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 origin-[20%_50%] -rotate-[4deg] scale-[1.08] translate-y-1/4"
-      >
-        <img
-          src={ribbonImage}
-          alt=""
-          className="h-full w-full -scale-x-100 object-cover object-top opacity-90 mix-blend-screen"
-        />
-      </div>
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-cream/40 via-cream/60 to-cream md:hidden"
+      />
 
-      {/* طبقة النجوم على كامل الهيرو، فوق الشريط وتحت النص والصندوق */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {HERO_SPARKLES.map((s, i) => (
-          <Sparkle key={i} {...s} />
-        ))}
-      </div>
+      {/* ذوبان أسفل الهيرو بالكريمي (ديسكتوب) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] hidden h-56 bg-linear-to-b from-transparent to-cream md:block"
+      />
 
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-7 px-6 py-12 md:min-h-[500px] md:flex-row md:justify-between md:gap-10 md:py-6 lg:min-h-[540px]">
-        {/* النص */}
-        <div className="relative z-10 flex max-w-md flex-col items-center gap-6 text-center md:items-start md:text-start">
-          <h1 className="font-display text-5xl leading-[1.1] text-[#fffafa] md:text-7xl">
-            من بعيد،
+      {/* بالموبايل النص بيبدأ من فوق تحت الهيدر (pt-32 = ارتفاع الهيدر + فراغ)، والارتفاع من المحتوى */}
+      <Container className="relative z-10 flex min-h-[560px] items-start pb-12 pt-32 md:min-h-[600px] md:justify-start md:pb-44 md:pt-32 xl:pt-36">
+        {/* items-start في RTL بتخلي كل شيء محاذى لليمين */}
+        <div className="flex w-full max-w-md flex-col items-start gap-5 text-start">
+          <p
+            className={`flex items-center gap-3 text-sm font-medium text-soft ${MOBILE_TEXT_GLOW}`}
+          >
+            هدايا مختارة لأهلك بغزة
+            <span className="h-px w-10 bg-line" aria-hidden="true" />
+          </p>
+
+          <h1 className="font-display text-5xl leading-[1.1] text-ribbon md:text-7xl lg:text-8xl">
+            من بعيد
             <br />
-            بس قريب.
+            بس قريب<span className="text-line"></span>
           </h1>
-          <p className="text-balance text-base leading-8 text-blush/90 md:text-lg">
+
+
+          <p
+            className={`max-w-[24rem] text-balance text-base font-medium leading-9 text-cocoa md:text-lg ${MOBILE_TEXT_GLOW}`}
+          >
             ابعت هدية لأهلك بغزة من أي بلد بالعالم. بتختار، بتدفع، ونوصلها
             بالموعد مع صورة لحظة التسليم.
           </p>
-          <a
-            href="#gifts"
-            className="group/cta inline-flex h-12 items-center gap-2 rounded-full bg-blush px-7 font-sans text-base font-bold text-ribbon shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-mist hover:shadow-xl active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fffafa]"
-          >
-            تصفّح الهدايا
-            <ArrowLeft
-              className="size-5 transition-transform duration-200 group-hover/cta:-translate-x-1"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
 
-        {/* صندوق الهدية مع النجمتين */}
-        <div className="relative z-10 shrink-0">
-          <img
-            src={giftImage}
-            alt="صندوق هدية بشريطة حمراء"
-            width={845}
-            height={900}
-            className="w-64 drop-shadow-[0_24px_34px_rgba(246,190,199,0.16)] md:w-[370px] lg:w-[460px]"
-          />
-          {BOX_SPARKLES.map((s, i) => (
-            <Sparkle key={i} {...s} />
-          ))}
+          {/* الزرين جنب بعض دايماً، وبينزلوا لسطرين بس لو الشاشة ضيقة كتير (flex-wrap) */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <a
+              href="#gifts"
+              className="group/cta inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ribbon px-5 text-base font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-cocoa hover:shadow-xl active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ribbon sm:px-7"
+            >
+              تصفّح الهدايا
+              <ArrowLeft
+                className="size-5 transition-transform duration-200 group-hover/cta:-translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+            <Link
+              to="/how-it-works"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-cream-deep bg-cream-light/80 px-4 text-base font-bold text-ribbon backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ribbon sm:px-6"
+            >
+              كيف بتشتغل كادو؟
+            </Link>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
-  )
+  );
 }

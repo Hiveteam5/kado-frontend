@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -6,7 +7,7 @@
 @import "@fontsource/ibm-plex-sans-arabic/500.css";
 @import "@fontsource/ibm-plex-sans-arabic/600.css";
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
-
+ 
 @theme {
   --color-blush: #f6bec7;
   --color-mist: #fdeef0;
@@ -15,13 +16,19 @@
   --color-soft: #7a2e2e;
   --color-line: #e39aa8;
   --color-ribbon-deep: #4a0708;
+ 
+  /* الكريمي الجديد */
+  --color-cream: #f8f1e6;       /* الخلفية الأساسية */
+  --color-cream-light: #fdf9f3; /* البطاقات والأزرار الثانوية */
+  --color-cream-deep: #efe4d3;  /* الحدود والفواصل */
+ 
   --font-display: "Lalezar", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --container-page: 1100px;
 }
-
+ 
 @custom-variant dark (&:is(.dark *));
-
+ 
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -64,12 +71,12 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
-
+ 
 :root {
   font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
   color: #4a1a1a;
   direction: rtl;
-
+ 
   /* ألوان وخصائص الضوء والمسافات الموحدة */
   --kado-glow: 0 0 20px rgba(95, 11, 11, 0.10);
   --kado-glow-hover: 0 0 34px rgba(95, 11, 11, 0.22);
@@ -77,7 +84,7 @@
   --kado-grid-gap-lg: 2.25rem;   /* 36px على الشاشات الكبيرة */
   --kado-section-gap: 2rem;      /* 32px بين الأقسام */
   --kado-section-gap-lg: 2.5rem; /* 40px بين الأقسام على الشاشات الكبيرة */
-
+ 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -111,14 +118,14 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 }
-
+ 
 @media (min-width: 1024px) {
   :root {
     --kado-grid-gap: var(--kado-grid-gap-lg);
     --kado-section-gap: var(--kado-section-gap-lg);
   }
 }
-
+ 
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -152,31 +159,31 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
-
+ 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-
+ 
   html {
     @apply font-sans;
   }
-
+ 
   body {
     min-width: 320px;
     min-height: 100vh;
-    background-color: var(--color-blush);
+    background-color: var(--color-cream);
     color: var(--color-ribbon);
   }
 }
-
+ 
 button,
 input,
 textarea,
 select {
   font: inherit;
 }
-
+ 
 @media (min-width: 1024px) and (max-height: 880px) { .login-fit { zoom: 0.92; } }
 @media (min-width: 1024px) and (max-height: 800px) { .login-fit { zoom: 0.82; } }
 @media (min-width: 1024px) and (max-height: 720px) { .login-fit { zoom: 0.72; } }
@@ -185,7 +192,7 @@ select {
 @media (min-width: 1600px) and (min-height: 1000px) { .login-fit { zoom: 1.1; } }
 @media (min-width: 1920px) and (min-height: 1200px) { .login-fit { zoom: 1.25; } }
 @media (min-width: 2560px) and (min-height: 1400px) { .login-fit { zoom: 1.5; } }
-
+ 
 /* حركة الهيرو */
 @keyframes kado-stitch {
   to { stroke-dashoffset: -11; }
@@ -196,7 +203,7 @@ select {
 .motion-stitch { animation: kado-stitch 1.6s linear infinite; }
 .motion-float { animation: kado-float 6s ease-in-out infinite; }
 .motion-float-slow { animation: kado-float 7s ease-in-out -2s infinite; }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   .motion-stitch,
   .motion-float,
@@ -204,7 +211,7 @@ select {
     animation: none;
   }
 }
-
+ 
 @keyframes kado-heartbeat {
   0%,
   100% {
@@ -223,22 +230,22 @@ select {
     transform: scale(1);
   }
 }
-
+ 
 .motion-heartbeat {
   animation: kado-heartbeat 2.4s ease-in-out infinite;
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   .motion-heartbeat {
     animation: none;
   }
 }
-
+ 
 @keyframes twinkle {
   0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
   50%      { opacity: 1;    transform: scale(1.1) rotate(15deg); }
 }
-
+ 
 /* تأثير الضوء الناعم على البطاقات */
 .kado-card-glow {
   box-shadow: var(--kado-glow);
@@ -246,32 +253,53 @@ select {
     box-shadow 300ms ease-out,
     transform 300ms ease-out;
 }
-
+ 
 .group:hover .kado-card-glow,
 .kado-card-glow:hover {
   box-shadow: var(--kado-glow-hover);
 }
-
+ 
 /* شبكة بطاقات الهدايا بمسافات مريحة */
 .kado-products-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: var(--kado-grid-gap);
 }
-
+ 
 @media (min-width: 640px) {
   .kado-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
+ 
 @media (min-width: 1024px) {
   .kado-products-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
+ 
 /* مسافات مريحة بين الأقسام الرئيسية */
 .kado-page-stack > * + * {
   margin-top: var(--kado-section-gap);
+}
+ 
+/* ألوان الفوتر (من فيجما): تدرّج الخلفية ولون النصوص الهادي */
+@theme {
+  --color-footer-start: #faf4ea8c;
+  --color-footer-end: #fce8ec00;
+  --color-ink-muted: #6e5558;
+}
+
+/* لون "غلاف" الصفحة: الهيدر والفوتر */
+@theme {
+  --color-shell: #f8eeec;
+}
+
+@theme {
+  --color-shell: #f8eeec;
+  --color-peach: #fed9c8;
+}
+
+@theme {
+  --color-header: #fffbf8db;
 }

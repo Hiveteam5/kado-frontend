@@ -92,7 +92,7 @@ export function HomePage() {
     <main className="flex flex-1 flex-col">
       <Hero />
 
-      <Container className="flex flex-1 flex-col gap-8 pb-16 pt-10 lg:gap-12">
+      <Container className="relative z-10 -mt-6 flex flex-1 flex-col gap-8 pb-16 md:-mt-16 lg:gap-12">
         <section
           id="gifts"
           aria-labelledby="browse-title"
@@ -102,11 +102,14 @@ export function HomePage() {
             الهدايا
           </h2>
 
-          <CategoryChips
-            categories={categoryOptions}
-            value={category}
-            onChange={setCategory}
-          />
+          {/* المسافة الزيادة تحت التصنيفات بس */}
+          <div className="mb-6 lg:mb-10">
+            <CategoryChips
+              categories={categoryOptions}
+              value={category}
+              onChange={setCategory}
+            />
+          </div>
 
           <ResultsBar
             total={total}

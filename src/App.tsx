@@ -1,12 +1,24 @@
-import { Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 
 import { AccountLayout } from "@/components/account/AccountLayout";
+import { AdminGuard } from "@/components/admin/AdminGuard";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { CheckoutProvider } from "@/context/CheckoutProvider";
 import { useCart } from "@/hooks/useCart";
+import { AdminOrderDetailsPage } from "@/pages/admin/AdminOrderDetailsPage";
+import { AdminOrdersPage } from "@/pages/admin/AdminOrdersPage";
+import { AdminPaymentsPage } from "@/pages/admin/AdminPaymentsPage";
 import { CartPage } from "@/pages/CartPage";
 import { ConfirmationPage } from "@/pages/ConfirmationPage";
 import { FavoritesPage } from "@/pages/FavoritesPage";
@@ -18,7 +30,7 @@ import { PaymentPage } from "@/pages/PaymentPage";
 import { ProductPage } from "@/pages/ProductPage";
 import { RecipientPage } from "@/pages/RecipientPage";
 
-/* الهيدر والفوتر وشريط التنقل: لكل الصفحات إلا الدخول */
+/* الهيدر والفوتر وشريط التنقل: لكل الصفحات إلا الدخول والأدمن */
 function SiteLayout() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -35,7 +47,7 @@ function SiteLayout() {
   };
 
   return (
-    <div dir="rtl" className="flex min-h-screen flex-col bg-mist font-sans">
+    <div dir="rtl" className="flex min-h-screen flex-col bg-cream font-sans">
       <ScrollToTop />
 
       <Header
@@ -66,6 +78,23 @@ export default function App() {
           </div>
         }
       />
+
+      {/* الأدمن: بدون هيدر الموقع. الحماية بالـ AdminGuard والسيرفر بيتحقق كمان */}
+      <Route
+        path="/admin"
+        element={
+          <div dir="rtl" className="font-sans">
+            <AdminGuard />
+          </div>
+        }
+      >
+        <Route element={<AdminLayout />}>
+          <Route index element={<Navigate to="orders" replace />} />
+          <Route path="orders" element={<AdminOrdersPage />} />
+          <Route path="orders/:code" element={<AdminOrderDetailsPage />} />
+          <Route path="payments" element={<AdminPaymentsPage />} />
+        </Route>
+      </Route>
 
       <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />

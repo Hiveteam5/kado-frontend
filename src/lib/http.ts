@@ -104,6 +104,21 @@ export function apiPostForm<T>(
   });
 }
 
+/** تعديل مع ملف (multipart/form-data): نفس apiPostForm بس PATCH */
+export function apiPatchForm<T>(
+  path: string,
+  form: FormData,
+  signal?: AbortSignal,
+  token?: string,
+): Promise<T> {
+  return request<T>(path, {
+    method: "PATCH",
+    headers: authHeader(token),
+    body: form,
+    signal,
+  });
+}
+
 export function apiDelete<T = void>(
   path: string,
   signal?: AbortSignal,

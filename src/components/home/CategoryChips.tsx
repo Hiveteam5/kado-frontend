@@ -29,7 +29,7 @@ export function CategoryChips({
             onClick={() => onChange(id)}
             className={cn(
               "flex shrink-0 items-center gap-2 rounded-full border-2 py-1.5 ps-1.5 pe-4 text-sm font-bold transition-colors",
-              "md:flex-col md:justify-start md:gap-3 md:rounded-2xl md:px-2 md:py-4 md:text-base",
+              "md:flex-col md:justify-start md:gap-3 md:rounded-2xl md:px-3 md:py-4 md:text-[15px]",
               active
                 ? "border-ribbon bg-ribbon text-white md:bg-linear-to-b md:from-soft md:to-ribbon md:shadow-md"
                 : "border-blush/70 bg-white text-ribbon hover:border-ribbon",
@@ -47,8 +47,12 @@ export function CategoryChips({
                 aria-hidden="true"
               />
             </span>
-            <span className="whitespace-nowrap md:line-clamp-2 md:min-h-10 md:whitespace-normal md:text-center md:leading-5">
-              {label}
+
+            {/* صندوق بارتفاع سطرين، والاسم بيتوسّط داخله */}
+            <span className="flex items-center whitespace-nowrap md:min-h-10 md:justify-center md:whitespace-normal">
+              <span className="md:line-clamp-2 md:text-balance md:text-center md:leading-5">
+                {label}
+              </span>
             </span>
           </button>
         );
